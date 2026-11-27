@@ -28,6 +28,7 @@ import * as migration_20260710_150000_fix_legacy_order_subtotal from './20260710
 import * as migration_20261007_120000_add_veracuepay_payment_method from './20261007_120000_add_veracuepay_payment_method';
 import * as migration_20261013_120000_add_payment_methods_global from './20261013_120000_add_payment_methods_global';
 import * as migration_20261013_130000_remove_circoflows from './20261013_130000_remove_circoflows';
+import * as migration_20261126_120000_add_order_shipstation_fields from './20261126_120000_add_order_shipstation_fields';
 
 export const migrations = [
   {
@@ -179,5 +180,10 @@ export const migrations = [
     up: migration_20261013_130000_remove_circoflows.up,
     down: migration_20261013_130000_remove_circoflows.down,
     name: '20261013_130000_remove_circoflows',
+  },
+  {
+    up: migration_20261126_120000_add_order_shipstation_fields.up,
+    down: migration_20261126_120000_add_order_shipstation_fields.down,
+    name: '20261126_120000_add_order_shipstation_fields',
   },
 ];

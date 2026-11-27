@@ -52,11 +52,33 @@ export const beforeOrderChange: CollectionBeforeChangeHook = async ({ operation,
     if (oldStatus && newStatus && oldStatus !== newStatus) {
       validateStatusTransition(oldStatus, newStatus)
     }
+
+    // A refunded/cancelled order that is reinstated goes back into the ShipStation queue. Its old ShipStation order
+    // was cancelled (or never sent) and cannot be revived, so it is re-sent by the cron / next push as a fresh one.
+    // Marked here, in the same write, rather than from afterChange (a second write to this row would deadlock).
+    const becomingLive =
+      ['refunded', 'cancelled'].includes(oldStatus) && newStatus && !['refunded', 'cancelled'].includes(newStatus)
+    if (becomingLive && ['cancelled', 'skipped'].includes(originalDoc.shipstationSyncStatus)) {
+      data.shipstationSyncStatus = 'pending'
+      data.shipstationSyncAttempts = 0
+      data.shipstationSyncError = null
+    }
   }
 
   if (data.sendTrackingEmail) {
     req.context.queueTrackingEmail = true
     data.sendTrackingEmail = null
+  }
+
+  // "Send to ShipStation again" (one-shot tickbox): reset the hand-off to "waiting" and let afterChange send it right
+  // away. The sync status itself is system-owned (see the field access in collections/Orders.ts), so this is the only
+  // way for the admin to ask for a retry. Cleared here so it never repeats.
+  if (data.shipstationRetry) {
+    data.shipstationSyncStatus = 'pending'
+    data.shipstationSyncAttempts = 0
+    data.shipstationSyncError = null
+    data.shipstationRetry = null
+    req.context.retryShipStation = true
   }
 
   // Handle notes processing
@@ -121,6 +143,17 @@ export const afterOrderChange: CollectionAfterChangeHook = async ({ doc, previou
   if (operation === 'update') {
     const isNowVoid = doc.status === 'refunded' || doc.status === 'cancelled'
     const wasVoidBefore = previousDoc?.status === 'refunded' || previousDoc?.status === 'cancelled'
+
+    // Pull a refunded/cancelled order back out of the ShipStation shipping queue (or, if a label was already
+    // bought, tell support). Never throws; the order write joins this transaction through `req`.
+    if ((isNowVoid && !wasVoidBefore) && doc.shipstationOrderId && doc.shipstationSyncStatus === 'synced') {
+      try {
+        const { cancelInShipStation } = await import('@/lib/shipstation/sync')
+        await cancelInShipStation(req.payload, doc, { req })
+      } catch (err) {
+        req.payload.logger.error({ err }, `Failed to cancel ShipStation order for order ${doc.id}`)
+      }
+    }
 
     // Reverse affiliate conversions if transitioning to a void state (refunded/cancelled)
     if (isNowVoid && !wasVoidBefore) {
@@ -277,6 +310,14 @@ export const afterOrderChange: CollectionAfterChangeHook = async ({ doc, previou
     } else {
       req.payload.logger.error(`No customer email found to send order notes for order ${doc.id}`)
     }
+  }
+
+  // Admin ticked "Send to ShipStation again": send now. Not awaited (a write to this order from inside its own save would
+  // wait on the row this transaction still holds); the 30-minute cron is the fallback if the function is cut short.
+  if (req.context.retryShipStation && doc.paymentStatus === 'captured') {
+    import('@/lib/shipstation/sync')
+      .then(({ pushOrderToShipStation }) => pushOrderToShipStation(req.payload, doc.id))
+      .catch((err) => req.payload.logger.error({ err }, `ShipStation retry failed for order ${doc.id}`))
   }
 
   // Handle tracking link email

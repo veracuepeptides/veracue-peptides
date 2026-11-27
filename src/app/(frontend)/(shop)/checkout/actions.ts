@@ -544,6 +544,9 @@ export async function createPayloadOrder(
         paymentStatus: confirmedTotal <= 0 ? 'captured' : 'unpaid',
         paymentMethod,
         fulfillmentStatus: 'unfulfilled',
+        // Opts this order into the ShipStation hand-off (sent once it is paid, see lib/orders/finalizeOrder.ts).
+        // Orders from before the integration have no value here and are never sent.
+        shipstationSyncStatus: 'pending',
         subtotal: subtotal,
         discountTotal: discountAmount,
         redeemedPoints: confirmedPointsToRedeem,

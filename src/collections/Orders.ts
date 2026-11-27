@@ -220,6 +220,48 @@ export const Orders: CollectionConfig = {
       type: 'checkbox', 
       admin: { position: 'sidebar', description: 'Check this box before saving to email the tracking link to the customer.' } 
     },
+    // ---- ShipStation (see src/lib/shipstation) -------------------------------------------------
+    // SYSTEM-OWNED fields: written only by the integration (local API, which bypasses field access). They have
+    // `access.update: false` so the admin panel can never write them. That matters: when you press Save, the admin
+    // form sends back EVERY field on the page, read-only ones included, with the values it loaded. A page opened (or
+    // saved) before the background hand-off finished would otherwise overwrite "Sent to ShipStation" with the old
+    // "Waiting to send" on its next Save. Field-level update access makes Payload strip them from admin saves.
+    { name: 'carrier', type: 'text', access: { update: () => false }, admin: { position: 'sidebar', readOnly: true, description: 'Carrier that shipped the order (set automatically from ShipStation).' } },
+    { name: 'trackingNumber', type: 'text', access: { update: () => false }, admin: { position: 'sidebar', readOnly: true, description: 'Set automatically from ShipStation. For an order shipped by hand, use "Tracking link" above.' } },
+    { name: 'shippedAt', type: 'date', access: { update: () => false }, admin: { position: 'sidebar', readOnly: true } },
+    {
+      name: 'shipstationSyncStatus',
+      type: 'select',
+      access: { update: () => false },
+      // No defaultValue on purpose: orders from before the integration stay empty and are never pushed.
+      // New orders are stamped 'pending' by checkout (createPayloadOrder).
+      options: [
+        { label: 'Waiting to send', value: 'pending' },
+        { label: 'Sent to ShipStation', value: 'synced' },
+        { label: 'Failed (will retry)', value: 'failed' },
+        { label: 'Ship manually (international / address problem)', value: 'manual' },
+        { label: 'Not sent (already shipped or voided)', value: 'skipped' },
+        { label: 'Cancelled in ShipStation', value: 'cancelled' },
+      ],
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: 'Where this order is in the ShipStation hand-off. To retry a failed or manual order after fixing it, tick "Send to ShipStation again" below and save.',
+      },
+    },
+    {
+      name: 'shipstationRetry',
+      type: 'checkbox',
+      label: 'Send to ShipStation again',
+      admin: {
+        position: 'sidebar',
+        description: 'Tick and save to send this order to ShipStation again right away (e.g. after fixing the address of a "Ship manually" order). Clears itself. Safe on an order that is already in ShipStation: no duplicate is made.',
+      },
+    },
+    { name: 'shipstationOrderId', type: 'text', access: { update: () => false }, admin: { position: 'sidebar', readOnly: true, description: 'ShipStation order id.' } },
+    { name: 'shipstationSyncError', type: 'text', access: { update: () => false }, admin: { position: 'sidebar', readOnly: true, description: 'Why the last hand-off attempt failed, or why it needs manual shipping.' } },
+    { name: 'shipstationSyncAttempts', type: 'number', access: { update: () => false }, admin: { position: 'sidebar', readOnly: true } },
+    { name: 'shipstationSyncedAt', type: 'date', access: { update: () => false }, admin: { position: 'sidebar', readOnly: true } },
     {
       name: 'paymentMethod',
       type: 'select',
@@ -276,6 +318,9 @@ export const Orders: CollectionConfig = {
       name: 'isFinalized',
       type: 'checkbox',
       defaultValue: false,
+      // System-owned (finalizeOrder sets it with a raw SQL claim). The admin form re-submits every field it loaded, so
+      // without this a page loaded before finalization would write the stale "false" back.
+      access: { update: () => false },
       admin: {
         readOnly: true,
         position: 'sidebar',

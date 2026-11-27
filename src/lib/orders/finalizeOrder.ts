@@ -142,6 +142,15 @@ export async function finalizeOrder(orderId: string | number, paymentIntentMetad
         console.error('Failed to send confirmation email', err)
     }
 
+    // Hand the paid order to ShipStation so it shows up in the shipping queue. Never throws, and a failure is
+    // recorded on the order and retried by /api/cron/shipstation-sync, so it cannot break payment finalization.
+    try {
+      const { pushOrderToShipStation } = await import('@/lib/shipstation/sync')
+      await pushOrderToShipStation(payload, idToUse)
+    } catch (err) {
+      console.error('Failed to hand order to ShipStation', err)
+    }
+
     return true
 
   } catch (error) {
