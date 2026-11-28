@@ -134,7 +134,7 @@ export function WhatSetsUsApart() {
 
               {/* Editorial Description Paragraph */}
               <p className="text-neutral-600 text-sm sm:text-base leading-relaxed font-sans mb-8 max-w-lg">
-                Every batch is analyzed by HPLC and the result is published on its Certificate of Analysis, so you can review the data first.
+                Every batch is analyzed by HPLC and mass spectrometry, with lot-specific Certificate of Analysis documentation available on request.
               </p>
             </div>
 

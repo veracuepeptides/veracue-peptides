@@ -11,7 +11,7 @@ const ABOUT_HERO_IMAGES = [
   {
     src: '/veracue-images/veracue-peptides-multi-vials-collection-flatlay.webp',
     alt: 'Veracue research peptide vials arranged in a flat lay collection',
-    facility: 'Batch COA Archives',
+    facility: 'COA on Request',
   },
   {
     src: '/veracue-images/veracue-klow-50mg-pool-water-ripples.webp',
@@ -39,13 +39,13 @@ const STATS_DATA = [
     icon: ShieldCheck,
   },
   {
-    value: 'Every',
+    value: 'Lot',
     label: 'BATCH-SPECIFIC COAs',
-    detail: 'Public analytical archives',
+    detail: 'Available upon request',
     icon: FileCheck2,
   },
   {
-    value: '50+',
+    value: '90+',
     label: 'RESEARCH COMPOUNDS',
     detail: 'Solid-phase peptide catalog',
     icon: Sparkles,
@@ -211,7 +211,7 @@ export function AboutHero() {
                 HPLC tested, COA per batch.
               </p>
               <p className="hidden sm:block text-white/90 text-xs sm:text-[13px] md:text-[14.5px] font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
-                Every batch is analyzed by HPLC and the result is published on its Certificate of Analysis.
+                Every batch is analyzed by HPLC and mass spectrometry, with lot documentation available on request.
               </p>
             </div>
 

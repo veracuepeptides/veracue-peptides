@@ -1,0 +1,692 @@
+55
+FCP
++10
+LCP
++13
+TBT
++3
+CLS
++25
+SI
++4
+Performance
+Values are estimated and may vary. The performance score is calculated directly from these metrics.See calculator.
+0–49
+50–89
+90–100
+Final Screenshot
+
+Metrics
+Expand view
+First Contentful Paint
+0.5 s
+Largest Contentful Paint
+2.3 s
+Total Blocking Time
+800 ms
+Cumulative Layout Shift
+0
+Speed Index
+2.5 s
+Captured at 28 Nov 2026, 02:20 GMT+5:30
+Emulated desktop with Lighthouse 13.6.0
+Single-page session
+Initial page load
+Custom throttling
+Using HeadlessChromium 157.0.8103.38 with lr
+View Treemap
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Show audits relevant to:
+
+All
+
+FCP
+
+LCP
+
+TBT
+
+CLS
+Insights
+Improve image delivery Est savings of 101 KiB
+Reducing the download time of images can improve the perceived load time of the page and LCP. Learn more about optimising image size.LCPFCPUnscored
+URL
+Resource size
+Est savings
+veracuelabs.com First party
+238.5 KiB	100.7 KiB
+Veracue research peptide vial on an underwater seabed
+<img alt="Veracue research peptide vial on an underwater seabed" loading="lazy" decoding="async" data-nimg="fill" class="object-cover object-center" sizes="100vw" srcset="/_next/image?url=%2Fveracue-images%2Fveracue-glow-50mg-underwater-seabed.w…" src="https://veracuelabs.com/_next/image?url=%2Fveracue-images%2Fveracue-glow-5…" style="position: absolute; height: 100%; width: 100%; inset: 0px;">
+/_next/image?url=…(veracuelabs.com)
+62.2 KiB
+20.2 KiB
+This image file is larger than it needs to be (1672x785) for its displayed dimensions (1255x706). Use responsive images to reduce the image download size.
+20.2 KiB
+Veracue Laboratory Synthesis
+<img alt="Veracue Laboratory Synthesis" loading="lazy" decoding="async" data-nimg="fill" class="object-cover transition-[transform,opacity,filter] duration-1000 will-chan…" sizes="100vw" srcset="/_next/image?url=%2Fveracue-images%2Fveracue-glow-50mg-water-splash-portra…" src="https://veracuelabs.com/_next/image?url=%2Fveracue-images%2Fveracue-glow-5…" style="position: absolute; height: 100%; width: 100%; inset: 0px;">
+/_next/image?url=…(veracuelabs.com)
+35.8 KiB
+20.0 KiB
+This image file is larger than it needs to be (1031x1451) for its displayed dimensions (702x940). Use responsive images to reduce the image download size.
+20.0 KiB
+Veracue research peptide vial resting on rippling pool water
+<img alt="Veracue research peptide vial resting on rippling pool water" decoding="async" data-nimg="fill" class="object-cover object-center" sizes="100vw" srcset="/_next/image?url=%2Fveracue-images%2Fveracue-klow-50mg-pool-water-ripples.…" src="https://veracuelabs.com/_next/image?url=%2Fveracue-images%2Fveracue-klow-5…" style="position: absolute; height: 100%; width: 100%; inset: 0px;">
+/_next/image?url=…(veracuelabs.com)
+54.5 KiB
+17.7 KiB
+This image file is larger than it needs to be (1672x785) for its displayed dimensions (1255x706). Use responsive images to reduce the image download size.
+17.7 KiB
+HPLC Tested Per Batch
+<img alt="HPLC Tested Per Batch" loading="lazy" decoding="async" data-nimg="fill" class="object-cover transition-transform duration-700 ease-out group-hover:scale-…" sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 33vw" srcset="/_next/image?url=%2Fveracue-images%2Fveracue-klow-50mg-sunlit-water-ripple…" src="https://veracuelabs.com/_next/image?url=%2Fveracue-images%2Fveracue-klow-5…" style="position: absolute; height: 100%; width: 100%; inset: 0px;">
+/_next/image?url=…(veracuelabs.com)
+30.4 KiB
+15.4 KiB
+Increasing the image compression factor could improve this image’s download size
+15.4 KiB
+Veracue Logo
+<img alt="Veracue Logo" loading="lazy" decoding="async" data-nimg="fill" class="object-contain drop-shadow-2xl brightness-0 invert" sizes="100vw" srcset="/_next/image?url=%2Fveracue-images%2Flogo-header.webp&amp;w=640&amp;q=75&amp;dpl=dpl_7…" src="https://veracuelabs.com/_next/image?url=%2Fveracue-images%2Flogo-header.we…" style="position: absolute; height: 100%; width: 100%; inset: 0px;">
+/_next/image?url=…(veracuelabs.com)
+16.2 KiB
+14.6 KiB
+This image file is larger than it needs to be (720x178) for its displayed dimensions (224x55). Use responsive images to reduce the image download size.
+14.6 KiB
+Veracue research peptide vial on an ice bed
+<img alt="Veracue research peptide vial on an ice bed" loading="lazy" decoding="async" data-nimg="fill" class="object-cover object-center" sizes="100vw" srcset="/_next/image?url=%2Fveracue-images%2Fveracue-ghk-cu-50mg-ice-bed-white.web…" src="https://veracuelabs.com/_next/image?url=%2Fveracue-images%2Fveracue-ghk-cu…" style="position: absolute; height: 100%; width: 100%; inset: 0px;">
+/_next/image?url=…(veracuelabs.com)
+39.4 KiB
+12.8 KiB
+This image file is larger than it needs to be (1672x785) for its displayed dimensions (1255x706). Use responsive images to reduce the image download size.
+12.8 KiB
+Legacy JavaScript Est savings of 25 KiB
+Polyfills and transforms enable older browsers to use new JavaScript features. However, many aren’t necessary for modern browsers. Consider modifying your JavaScript build process to not transpile Baseline features, unless you know that you must support older browsers. Learn why most sites can deploy ES6+ code without transpiling.LCPFCPUnscored
+URL
+Wasted bytes
+veracuelabs.com First party
+13.8 KiB
+…chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGab…(veracuelabs.com)
+13.8 KiB
+…chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGab…:20:58315(veracuelabs.com)
+Array.prototype.at
+…chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGab…:20:57703(veracuelabs.com)
+Array.prototype.flat
+…chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGab…:20:57816(veracuelabs.com)
+Array.prototype.flatMap
+…chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGab…:20:58192(veracuelabs.com)
+Object.fromEntries
+…chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGab…:20:58450(veracuelabs.com)
+Object.hasOwn
+…chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGab…:20:57445(veracuelabs.com)
+String.prototype.trimEnd
+…chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGab…:20:57360(veracuelabs.com)
+String.prototype.trimStart
+Sentry utility 
+11.3 KiB
+/10.63.0/replay.min.js(browser.sentry-cdn.com)
+11.3 KiB
+../../../../node_modules/@sentry/rrweb/dist/rrweb.js:3469:4
+Array.from
+Forced reflow
+A forced reflow occurs when JavaScript queries geometric properties (such as offsetWidth) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about forced reflows and possible mitigations.Unscored
+Top function call
+Total reflow time
+…chunks/140v.n7pvl~pr.js?dpl=dpl_7dGab…:3:20685(veracuelabs.com)
+115 ms
+Source
+Total reflow time
+[unattributed]
+154 ms
+…chunks/06~l~phie4pcj.js?dpl=dpl_7dGab…:2:29619(veracuelabs.com)
+1 ms
+…chunks/0m~u-62wmboy-.js?dpl=dpl_7dGab…:4:7392(veracuelabs.com)
+114 ms
+…chunks/0h3ku4edk4egi.js?dpl=dpl_7dGab…:2:2278(veracuelabs.com)
+0 ms
+…chunks/0h3ku4edk4egi.js?dpl=dpl_7dGab…:2:30060(veracuelabs.com)
+83 ms
+…chunks/0h3ku4edk4egi.js?dpl=dpl_7dGab…:2:81789(veracuelabs.com)
+13 ms
+…chunks/140v.n7pvl~pr.js?dpl=dpl_7dGab…:2:134185(veracuelabs.com)
+1 ms
+/gtag/js?id=G-88Q0RKGWJR:845:376(www.googletagmanager.com)
+0 ms
+LCP breakdown
+Each sub-part has specific improvement strategies. Ideally, most of the LCP time should be spent on loading the resources, not within delays.LCPUnscored
+Sub-part
+Duration
+Time to First Byte
+10 ms
+Resource load delay
+2,210 ms
+Resource load duration
+290 ms
+Element render delay
+120 ms
+Veracue Laboratory Synthesis
+<img alt="Veracue Laboratory Synthesis" loading="lazy" decoding="async" data-nimg="fill" class="object-cover transition-[transform,opacity,filter] duration-1000 will-chan…" sizes="100vw" srcset="/_next/image?url=%2Fveracue-images%2Fveracue-glow-50mg-water-splash-portra…" src="https://veracuelabs.com/_next/image?url=%2Fveracue-images%2Fveracue-glow-5…" style="position: absolute; height: 100%; width: 100%; inset: 0px;">
+LCP request discovery
+Optimise LCP by making the LCP image discoverable from the HTML immediately, and avoiding lazy loadingLCPUnscored
+LCP resources shouldn't use loading=lazy
+fetchpriority=high should be applied
+Request is discoverable in initial document
+Veracue Laboratory Synthesis
+<img alt="Veracue Laboratory Synthesis" loading="lazy" decoding="async" data-nimg="fill" class="object-cover transition-[transform,opacity,filter] duration-1000 will-chan…" sizes="100vw" srcset="/_next/image?url=%2Fveracue-images%2Fveracue-glow-50mg-water-splash-portra…" src="https://veracuelabs.com/_next/image?url=%2Fveracue-images%2Fveracue-glow-5…" style="position: absolute; height: 100%; width: 100%; inset: 0px;">
+Network dependency tree
+Avoid chaining critical requests by reducing the length of chains, reducing the download size of resources or deferring the download of unnecessary resources to improve page loadLCPUnscored
+Maximum critical path latency: 586 ms
+Initial Navigation
+https://veracuelabs.com - 186 ms, 49.28 KiB
+…chunks/0poynt6bh_07s.css?dpl=dpl_7dGab…(veracuelabs.com) - 200 ms, 3.01 KiB
+…chunks/0hjpa_-2dn6_j.css?dpl=dpl_7dGab…(veracuelabs.com) - 211 ms, 32.51 KiB
+/fonts/geraldine-italic.woff2(veracuelabs.com) - 586 ms, 106.23 KiB
+Preconnected origins
+preconnect hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.
+No origins were preconnected
+Preconnect candidates
+Add preconnect hints to your most important origins, but try to use no more than 4
+No additional origins are good candidates for preconnecting
+Use efficient cache lifetimes Est savings of 10 KiB
+A long cache lifetime can speed up repeat visits to your page. Learn more about caching.LCPFCPUnscored
+Request
+Cache TTL
+Transfer size
+Clarity utility 
+25 KiB
+/0.8.80-beta/clarity.js(scripts.clarity.ms)
+1d
+25 KiB
+Render-blocking requests
+Requests are blocking the page’s initial render, which may delay LCP. Deferring or inlining can move these network requests out of the critical path.LCPFCPUnscored
+URL
+Transfer size
+Duration
+veracuelabs.com First party
+35.5 KiB	160 ms
+…chunks/0hjpa_-2dn6_j.css?dpl=dpl_7dGab…(veracuelabs.com)
+32.5 KiB
+160 ms
+…chunks/0poynt6bh_07s.css?dpl=dpl_7dGab…(veracuelabs.com)
+3.0 KiB
+Layout shift culprits
+Optimise DOM size
+Third parties
+These insights are also available in the Chrome DevTools performance panel – record a trace to view more detailed information.
+Diagnostics
+Reduce JavaScript execution time 2.0 s
+Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. Learn how to reduce Javascript execution time.TBTUnscored
+URL
+Total CPU Time
+Script Evaluation
+Script Parse
+veracuelabs.com First party
+2,884 ms	1,091 ms	87 ms
+…chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGab…(veracuelabs.com)
+1,014 ms
+727 ms
+50 ms
+…chunks/140v.n7pvl~pr.js?dpl=dpl_7dGab…(veracuelabs.com)
+953 ms
+158 ms
+15 ms
+https://veracuelabs.com
+698 ms
+8 ms
+7 ms
+…chunks/03ahhtxjpgi5..js?dpl=dpl_7dGab…(veracuelabs.com)
+150 ms
+147 ms
+3 ms
+…chunks/0e8ftht5n2o2e.js?dpl=dpl_7dGab…(veracuelabs.com)
+70 ms
+50 ms
+11 ms
+Sentry utility 
+489 ms	450 ms	17 ms
+/10.63.0/replay.min.js(browser.sentry-cdn.com)
+489 ms
+450 ms
+17 ms
+Google Tag Manager tag-manager 
+264 ms	159 ms	75 ms
+/gtag/js?id=G-88Q0RKGWJR(www.googletagmanager.com)
+264 ms
+159 ms
+75 ms
+Unattributable
+193 ms	10 ms	0 ms
+Unattributable
+193 ms
+10 ms
+0 ms
+Clarity utility 
+191 ms	102 ms	11 ms
+/0.8.80-beta/clarity.js(scripts.clarity.ms)
+191 ms
+102 ms
+11 ms
+Minimise main-thread work 4.3 s
+Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. Learn how to minimise main-thread workTBTUnscored
+Category
+Time Spent
+Script Evaluation
+1,997 ms
+Other
+1,038 ms
+Style & Layout
+720 ms
+Script Parsing & Compilation
+282 ms
+Rendering
+168 ms
+Garbage Collection
+65 ms
+Parse HTML & CSS
+47 ms
+Reduce unused JavaScript Est savings of 192 KiB
+Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. Learn how to reduce unused JavaScript.LCPFCPUnscored
+URL
+Transfer size
+Est savings
+veracuelabs.com First party
+155.3 KiB	94.0 KiB
+…chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGab…(veracuelabs.com)
+133.4 KiB
+72.4 KiB
+…chunks/0hrd4ju8fh0~g.js?dpl=dpl_7dGab…(veracuelabs.com)
+21.8 KiB
+21.6 KiB
+Google Tag Manager tag-manager 
+178.6 KiB	75.5 KiB
+/gtag/js?id=G-88Q0RKGWJR(www.googletagmanager.com)
+178.6 KiB
+75.5 KiB
+Sentry utility 
+47.8 KiB	22.1 KiB
+/10.63.0/replay.min.js(browser.sentry-cdn.com)
+47.8 KiB
+22.1 KiB
+…../../node_modules/@sentry/rrweb/dist/rrweb.js
+11.4 KiB
+4.1 KiB
+…../../node_modules/@sentry/rrweb/dist/canvas-manager-B7mHazUr.js
+8.4 KiB
+1.6 KiB
+…src/replay.ts
+2.8 KiB
+1.6 KiB
+…../core/build/esm/scope.js
+1.2 KiB
+1.2 KiB
+…../core/build/esm/utils/prepareEvent.js
+0.7 KiB
+0.7 KiB
+Reduce unused CSS Est savings of 23 KiB
+Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. Learn how to reduce unused CSS.LCPFCPUnscored
+URL
+Transfer size
+Est savings
+veracuelabs.com First party
+31.5 KiB	22.8 KiB
+…chunks/0hjpa_-2dn6_j.css?dpl=dpl_7dGab…(veracuelabs.com)
+31.5 KiB
+22.8 KiB
+Avoid long main-thread tasks 10 long tasks found
+Avoid non-composited animations 26 animated elements found
+
+
+-----------------------------
+
+
+
+93
+Accessibility
+These checks highlight opportunities to improve the accessibility of your web app. Automatic detection can only detect a subset of issues and does not guarantee the accessibility of your web app, so manual testing is also encouraged.
+Contrast
+Background and foreground colours do not have a sufficient contrast ratio.
+Low-contrast text is difficult or impossible for many users to read. Learn how to provide sufficient colour contrast.
+Failing elements
+RESTRICTED ACCESS
+<p class="font-bold tracking-[0.3em] uppercase text-[#20221c]/60 text-[10px] md:text…" style="opacity: 1; filter: blur(0px); transform: none;">
+RESTRICTED ACCESS AGE VERIFICATION 18+ Older UNDER 18 RESEARCH PURPOSES ONLY …
+<div class="relative w-full lg:w-1/2 flex-1 lg:h-screen flex flex-col bg-white order-l…" data-lenis-prevent="true">
+BY ENTERING, YOU AGREE TO OUR TERMS OF SERVICE
+<div class="mt-8 text-[#20221c]/60 text-[9px] md:text-[10px] uppercase tracking-[0.2em…" style="opacity: 1; filter: blur(0px); transform: none;">
+RESTRICTED ACCESS AGE VERIFICATION 18+ Older UNDER 18 RESEARCH PURPOSES ONLY …
+<div class="relative w-full lg:w-1/2 flex-1 lg:h-screen flex flex-col bg-white order-l…" data-lenis-prevent="true">
+TERMS OF SERVICE
+<a class="hover:text-[#cb997e] transition-colors underline underline-offset-4 font-b…" href="/terms-and-conditions">
+RESTRICTED ACCESS AGE VERIFICATION 18+ Older UNDER 18 RESEARCH PURPOSES ONLY …
+<div class="relative w-full lg:w-1/2 flex-1 lg:h-screen flex flex-col bg-white order-l…" data-lenis-prevent="true">
+Shop
+<span>
+Shop Categories Pages Features What are you looking for?
+<div class="pointer-events-auto w-full rounded-2xl md:rounded-[22px] border border-[#b…" style="background-color: rgb(165, 165, 141);">
+Categories
+<span>
+Shop Categories Pages Features What are you looking for?
+<div class="pointer-events-auto w-full rounded-2xl md:rounded-[22px] border border-[#b…" style="background-color: rgb(165, 165, 141);">
+Pages
+<span>
+Shop Categories Pages Features What are you looking for?
+<div class="pointer-events-auto w-full rounded-2xl md:rounded-[22px] border border-[#b…" style="background-color: rgb(165, 165, 141);">
+Features
+<span>
+Shop Categories Pages Features What are you looking for?
+<div class="pointer-events-auto w-full rounded-2xl md:rounded-[22px] border border-[#b…" style="background-color: rgb(165, 165, 141);">
+What are you looking for?
+<span class="text-[12.5px] sm:text-[13px] font-editorial tracking-[0.03em] text-white/9…">
+What are you looking for?
+<button class="hidden xl:flex items-center gap-2.5 bg-white/15 hover:bg-white/25 border b…" aria-label="Search products">
+Shop Categories Pages Features What are you looking for?
+<div class="pointer-events-auto w-full rounded-2xl md:rounded-[22px] border border-[#b…" style="background-color: rgb(165, 165, 141);">
+Every batch is analyzed by HPLC and the result is published on its Certificate …
+<p class="text-neutral-500 text-[11.5px] sm:text-[13px] md:text-[14.5px] max-w-2xl l…">
+SYNTHESIZED FOR PRECISION. VERIFIED FOR PURITY. HPLC TESTED. Peptides Built fo…
+<section class="w-full pt-[calc(var(--announcement-bar-height,2.5rem)+78px)] sm:pt-[138px]…" style="background-color: rgb(240, 239, 235);">
+THE VERACUE STANDARD
+<span class="text-[#a5a58d] text-[9px] xs:text-[9.5px] sm:text-xs font-bold tracking-[0…">
+THE VERACUE STANDARD
+<div class="inline-block border border-[#eddcd2] rounded-full max-w-full px-3 sm:px-4 …">
+ANALYTICAL INTEGRITY & VIAL ARCHITECTURE
+<span class="text-[#a5a58d] text-[9px] xs:text-[9.5px] sm:text-xs font-bold tracking-[0…">
+ANALYTICAL INTEGRITY & VIAL ARCHITECTURE
+<div class="inline-block border border-[#eddcd2] rounded-full max-w-full px-3 sm:px-4 …">
+VERIFIED BY SCIENCE.
+<span class="text-[#fff1e6]">
+ANALYTICAL INTEGRITY & VIAL ARCHITECTURE ENGINEERED FOR PRECISION. VERIFIED BY …
+<section id="vial-specifications" class="font-sans relative z-30 py-16 sm:py-24 md:py-28 px-4 sm:px-6 md:px-10 lg:p…">
+VALIDATED
+<span class="text-[10px] text-neutral-400 font-mono tracking-widest uppercase shrink-0">
+CHROMATOGRAPHY RP-HPLC TESTED 01 HPLC Purity Per Batch Each batch is analyzed …
+<div class="group relative z-20 p-6 sm:p-7 rounded-[24px] sm:rounded-[28px] transition…">
+VALIDATED
+<span class="text-[10px] text-neutral-400 font-mono tracking-widest uppercase shrink-0">
+VIAL FORMAT LYOPHILIZED 02 Lyophilized Vial Format Peptides are supplied freez…
+<div class="group relative z-20 p-6 sm:p-7 rounded-[24px] sm:rounded-[28px] transition…">
+VALIDATED
+<span class="text-[10px] text-neutral-400 font-mono tracking-widest uppercase shrink-0">
+MASS SPECTROMETRY ESI-MS IDENTITY 03 ESI-MS Identity Validation Mass spectrome…
+<div class="group relative z-20 p-6 sm:p-7 rounded-[24px] sm:rounded-[28px] transition…">
+VALIDATED
+<span class="text-[10px] text-neutral-400 font-mono tracking-widest uppercase shrink-0">
+BATCH COA LOT COA 04 Traceable Batch COA Each vial is labeled with its lot num…
+<div class="group relative z-20 p-6 sm:p-7 rounded-[24px] sm:rounded-[28px] transition…">
+STRICTLY FOR IN-VITRO LABORATORY RESEARCH AND ANALYTICAL EXPERIMENTAL USE • NOT…
+<span>
+ANALYTICAL INTEGRITY & VIAL ARCHITECTURE ENGINEERED FOR PRECISION. VERIFIED BY …
+<section id="vial-specifications" class="font-sans relative z-30 py-16 sm:py-24 md:py-28 px-4 sm:px-6 md:px-10 lg:p…">
+DOCUMENTED METHODS. RESEARCH USE ONLY.
+<p class="text-[#6b705c] font-bold text-xs sm:text-sm tracking-[0.16em] uppercase mt…">
+PRECISION • VERACUE • PURITY • INTEGRITY • ANALYTICAL STANDARD • PRECISION • VE…
+<section id="trust-badges" class="bg-[#f0efeb] pt-16 sm:pt-20 md:pt-24 lg:pt-28 pb-6 sm:pb-8 md:pb-10 lg:pb-…">
+01.
+<span class="font-sans font-extrabold text-2xl sm:text-3xl tracking-tight transition-co…">
+01. BATCH TESTED PURE CHROMATOGRAPHY PURITY ON EVERY COA Every batch is analyz…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+BATCH TESTED
+<span class="text-[10px] font-sans font-bold tracking-[0.16em] uppercase transition-col…">
+01. BATCH TESTED PURE CHROMATOGRAPHY PURITY ON EVERY COA Every batch is analyz…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+PURE CHROMATOGRAPHY
+<span class="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase font-edit…">
+01. BATCH TESTED PURE CHROMATOGRAPHY PURITY ON EVERY COA Every batch is analyz…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+PURITY ON EVERY COA
+<h3 class="font-heading font-black text-lg sm:text-xl leading-tight uppercase trackin…">
+01. BATCH TESTED PURE CHROMATOGRAPHY PURITY ON EVERY COA Every batch is analyz…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+Every batch is analyzed by RP-HPLC, and the chromatogram and purity result for …
+<p class="text-xs sm:text-[13px] leading-relaxed font-sans mt-1 transition-colors du…">
+01. BATCH TESTED PURE CHROMATOGRAPHY PURITY ON EVERY COA Every batch is analyz…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+HPLC Tested Per Batch
+<span class="whitespace-nowrap">
+01. BATCH TESTED PURE CHROMATOGRAPHY PURITY ON EVERY COA Every batch is analyz…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+PROTOCOL →
+<span class="text-[10px] uppercase font-sans font-semibold tracking-wider transition-co…">
+01. BATCH TESTED PURE CHROMATOGRAPHY PURITY ON EVERY COA Every batch is analyz…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+SEALED VIALS
+<span class="text-[10px] font-sans font-bold tracking-[0.16em] uppercase transition-col…">
+02. SEALED VIALS STABLE FORMAT FREEZE-DRIED FOR STABILITY Peptides are supplie…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+STABLE FORMAT
+<span class="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase font-edit…">
+02. SEALED VIALS STABLE FORMAT FREEZE-DRIED FOR STABILITY Peptides are supplie…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+PROTOCOL →
+<span class="text-[10px] uppercase font-sans font-semibold tracking-wider transition-co…">
+02. SEALED VIALS STABLE FORMAT FREEZE-DRIED FOR STABILITY Peptides are supplie…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+VERIFIED CONTENT
+<span class="text-[10px] font-sans font-bold tracking-[0.16em] uppercase transition-col…">
+03. VERIFIED CONTENT MASS PRECISION VERIFIED VIAL CONTENT Analytical testing s…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+MASS PRECISION
+<span class="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase font-edit…">
+03. VERIFIED CONTENT MASS PRECISION VERIFIED VIAL CONTENT Analytical testing s…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+PROTOCOL →
+<span class="text-[10px] uppercase font-sans font-semibold tracking-wider transition-co…">
+03. VERIFIED CONTENT MASS PRECISION VERIFIED VIAL CONTENT Analytical testing s…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+DOCUMENTED AUDIT
+<span class="text-[10px] font-sans font-bold tracking-[0.16em] uppercase transition-col…">
+04. DOCUMENTED AUDIT CHAIN-OF-CUSTODY BATCH COA ARCHIVE Every batch has a Cert…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+CHAIN-OF-CUSTODY
+<span class="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase font-edit…">
+04. DOCUMENTED AUDIT CHAIN-OF-CUSTODY BATCH COA ARCHIVE Every batch has a Cert…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+PROTOCOL →
+<span class="text-[10px] uppercase font-sans font-semibold tracking-wider transition-co…">
+04. DOCUMENTED AUDIT CHAIN-OF-CUSTODY BATCH COA ARCHIVE Every batch has a Cert…
+<div class="relative z-20 w-full rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 fl…">
+15% OFF
+<span>
+15% OFF
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#a5a58d] tex…">
+SECURE
+<span class="text-[9px] sm:text-[10px] font-sans font-bold tracking-widest text-[#a5a58…">
+MILITARY DISCOUNT
+<span class="text-[#a5a58d] text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase…">
+MILITARY DISCOUNT
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f0efeb] border …">
+FOR OUR HEROES
+<span class="text-[#a5a58d]">
+MILITARY DISCOUNT SSL SECURED SESSION 15% OFF FOR OUR HEROES Active-duty milit…
+<div class="bg-white rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 md:p-8 xl:p-9 border …">
+AS ON ID
+<span class="text-[10px] text-[#20221c]/40 font-normal">
+MILITARY DISCOUNT SSL SECURED SESSION 15% OFF FOR OUR HEROES Active-duty milit…
+<div class="bg-white rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 md:p-8 xl:p-9 border …">
+CODE DELIVERY
+<span class="text-[10px] text-[#20221c]/40 font-normal">
+MILITARY DISCOUNT SSL SECURED SESSION 15% OFF FOR OUR HEROES Active-duty milit…
+<div class="bg-white rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 md:p-8 xl:p-9 border …">
+SELECT BRANCH
+<span class="text-[10px] text-[#20221c]/40 font-normal">
+MILITARY DISCOUNT SSL SECURED SESSION 15% OFF FOR OUR HEROES Active-duty milit…
+<div class="bg-white rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 md:p-8 xl:p-9 border …">
+Select your branch
+<span class="text-xs sm:text-sm font-semibold truncate text-[#20221c]/40">
+Select your branch
+<button type="button" aria-haspopup="listbox" aria-expanded="false" class="w-full flex items-center justify-between bg-[#f0efeb]/40 hover:bg-[#f0efeb…">
+MILITARY DISCOUNT SSL SECURED SESSION 15% OFF FOR OUR HEROES Active-duty milit…
+<div class="bg-white rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 md:p-8 xl:p-9 border …">
+REDACT SSN • MAX 5MB
+<span class="text-[10px] text-[#20221c]/50 font-normal">
+MILITARY DISCOUNT SSL SECURED SESSION 15% OFF FOR OUR HEROES Active-duty milit…
+<div class="bg-white rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 md:p-8 xl:p-9 border …">
+browse
+<span class="text-[#cb997e] underline">
+Upload ID or browse CAC, VA Card, DD-214 (PDF, JPG) CHOOSE
+<div class="cursor-pointer rounded-xl border border-dashed px-3.5 py-2.5 transition-al…">
+MILITARY DISCOUNT SSL SECURED SESSION 15% OFF FOR OUR HEROES Active-duty milit…
+<div class="bg-white rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 md:p-8 xl:p-9 border …">
+CAC, VA Card, DD-214 (PDF, JPG)
+<div class="text-[10px] text-[#20221c]/50 truncate">
+Upload ID or browse CAC, VA Card, DD-214 (PDF, JPG) CHOOSE
+<div class="cursor-pointer rounded-xl border border-dashed px-3.5 py-2.5 transition-al…">
+MILITARY DISCOUNT SSL SECURED SESSION 15% OFF FOR OUR HEROES Active-duty milit…
+<div class="bg-white rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 md:p-8 xl:p-9 border …">
+Your ID is used only to verify your eligibility for the discount and is deleted…
+<p class="text-[10px] text-[#20221c]/50 font-medium">
+MILITARY DISCOUNT SSL SECURED SESSION 15% OFF FOR OUR HEROES Active-duty milit…
+<div class="bg-white rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 md:p-8 xl:p-9 border …">
+4-STAGE INTEGRITY PROCESS
+<span class="text-[#a5a58d] text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase…">
+PROCESS THERMAL SHIELD • STAGE 03 4-STAGE INTEGRITY PROCESS ABOUT MOLECULAR SYN…
+<section id="journey-section" class="w-full bg-[#f0efeb] relative font-sans overflow-hidden select-none">
+CURRENT INSPECTION:
+<span class="text-[#6b705c] font-semibold tracking-wider uppercase text-[11px]">
+PROCESS THERMAL SHIELD • STAGE 03 4-STAGE INTEGRITY PROCESS ABOUT MOLECULAR SYN…
+<section id="journey-section" class="w-full bg-[#f0efeb] relative font-sans overflow-hidden select-none">
+WHERE PURITY STARTS
+<span class="text-[10px] sm:text-[11px] font-sans font-bold tracking-[0.16em] uppercase…">
+PROCESS THERMAL SHIELD • STAGE 03 4-STAGE INTEGRITY PROCESS ABOUT MOLECULAR SYN…
+<section id="journey-section" class="w-full bg-[#f0efeb] relative font-sans overflow-hidden select-none">
+ANALYTICAL VALIDATION
+<span class="text-[10px] sm:text-[11px] font-sans font-bold tracking-[0.16em] uppercase…">
+PROCESS THERMAL SHIELD • STAGE 03 4-STAGE INTEGRITY PROCESS ABOUT MOLECULAR SYN…
+<section id="journey-section" class="w-full bg-[#f0efeb] relative font-sans overflow-hidden select-none">
+CAREFUL HANDLING
+<span class="text-[10px] sm:text-[11px] font-sans font-bold tracking-[0.16em] uppercase…">
+3 CAREFUL HANDLING PROTECTIVE PACKAGING SEALED VIALS PACKED WITH INSULATION TO…
+<div class="group relative border-b border-[#20221c]/15 transition-all duration-300 cu…">
+PROCESS THERMAL SHIELD • STAGE 03 4-STAGE INTEGRITY PROCESS ABOUT MOLECULAR SYN…
+<section id="journey-section" class="w-full bg-[#f0efeb] relative font-sans overflow-hidden select-none">
+TRACKED DIRECT DELIVERY
+<span class="text-[10px] sm:text-[11px] font-sans font-bold tracking-[0.16em] uppercase…">
+PROCESS THERMAL SHIELD • STAGE 03 4-STAGE INTEGRITY PROCESS ABOUT MOLECULAR SYN…
+<section id="journey-section" class="w-full bg-[#f0efeb] relative font-sans overflow-hidden select-none">
+VERACUE ANALYTICAL WORKFLOW • HPLC TESTED PER BATCH
+<span class="text-[10px] sm:text-[11px] font-sans font-medium tracking-[0.2em] uppercas…">
+VERACUE ANALYTICAL WORKFLOW • HPLC TESTED PER BATCH VERACUELABS.COM
+<div class="py-4 sm:py-5 px-6 sm:px-10 lg:px-16 flex flex-col sm:flex-row items-center…">
+WHY CHOOSE US
+<span class="text-[#a5a58d] text-[9px] xs:text-[9.5px] sm:text-xs font-bold tracking-[0…">
+WHY CHOOSE US
+<div class="inline-block border border-[#eddcd2] rounded-full max-w-full px-3 sm:px-4 …">
+01.
+<span class="font-sans font-extrabold text-xl sm:text-2xl tracking-tight transition-col…">
+01. PURITY SPECIFICATION HPLC-VERIFIED PURITY High-performance liquid chromato…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+PURITY SPECIFICATION
+<span class="text-[10px] sm:text-[11px] font-mono tracking-widest uppercase transition-…">
+01. PURITY SPECIFICATION HPLC-VERIFIED PURITY High-performance liquid chromato…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+HPLC-VERIFIED PURITY
+<h3 class="font-heading font-black text-lg sm:text-xl md:text-2xl uppercase tracking-…">
+01. PURITY SPECIFICATION HPLC-VERIFIED PURITY High-performance liquid chromato…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+High-performance liquid chromatography measures the purity percentage, so the f…
+<p class="text-xs sm:text-[13px] leading-relaxed font-sans transition-colors duratio…">
+01. PURITY SPECIFICATION HPLC-VERIFIED PURITY High-performance liquid chromato…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+HPLC Tested • COA on Request
+<span>
+01. PURITY SPECIFICATION HPLC-VERIFIED PURITY High-performance liquid chromato…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+VERIFIED →
+<span class="text-[10px] uppercase tracking-wider font-semibold text-[#eddcd2]">
+01. PURITY SPECIFICATION HPLC-VERIFIED PURITY High-performance liquid chromato…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+02.
+<span class="font-sans font-extrabold text-xl sm:text-2xl tracking-tight transition-col…">
+02. MOLECULAR IDENTITY MS IDENTITY CONFIRMATION Mass spectrometry independentl…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+VERIFIED →
+<span class="text-[10px] uppercase tracking-wider font-semibold text-neutral-400">
+02. MOLECULAR IDENTITY MS IDENTITY CONFIRMATION Mass spectrometry independentl…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+03.
+<span class="font-sans font-extrabold text-xl sm:text-2xl tracking-tight transition-col…">
+03. PUBLIC AUDIT ARCHIVE COA DOCUMENTATION ON REQUEST A certificate of analysi…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+PUBLIC AUDIT ARCHIVE
+<span class="text-[10px] sm:text-[11px] font-mono tracking-widest uppercase transition-…">
+03. PUBLIC AUDIT ARCHIVE COA DOCUMENTATION ON REQUEST A certificate of analysi…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+COA DOCUMENTATION ON REQUEST
+<h3 class="font-heading font-black text-lg sm:text-xl md:text-2xl uppercase tracking-…">
+03. PUBLIC AUDIT ARCHIVE COA DOCUMENTATION ON REQUEST A certificate of analysi…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+A certificate of analysis for a specific product can be requested through the c…
+<p class="text-xs sm:text-[13px] leading-relaxed font-sans transition-colors duratio…">
+03. PUBLIC AUDIT ARCHIVE COA DOCUMENTATION ON REQUEST A certificate of analysi…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+Lot-Specific COA • Instant Access
+<span>
+03. PUBLIC AUDIT ARCHIVE COA DOCUMENTATION ON REQUEST A certificate of analysi…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+VERIFIED →
+<span class="text-[10px] uppercase tracking-wider font-semibold text-neutral-400">
+03. PUBLIC AUDIT ARCHIVE COA DOCUMENTATION ON REQUEST A certificate of analysi…
+<button type="button" class="w-full text-left rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 transi…">
+BLOG
+<span class="text-[#a5a58d] text-[9px] xs:text-[9.5px] sm:text-xs font-bold tracking-[0…">
+BLOG
+<div class="inline-block border border-[#eddcd2] rounded-full max-w-full px-3 sm:px-4 …">
+Let’s make it happen
+<p class="text-4xl/[1.14] sm:text-5xl/[1.1] md:text-6xl/[1.08] lg:text-[4.5rem]/[1.0…">
+Ready to elevate your research? Let’s make it happen Contact our team • Explo…
+<footer id="site-footer" class="w-full relative z-30 font-sans bg-[#f0efeb] pt-6 sm:pt-10 md:pt-14 pb-8 sm…">
+DISCLAIMER:The content on this website has not been evaluated or approved by th…
+<p class="text-[11px] sm:text-xs leading-relaxed max-w-5xl text-center sm:text-left">
+Ready to elevate your research? Let’s make it happen Contact our team • Explo…
+<footer id="site-footer" class="w-full relative z-30 font-sans bg-[#f0efeb] pt-6 sm:pt-10 md:pt-14 pb-8 sm…">
+© 2026 Veracue Labs. All rights reserved.
+<p class="font-medium">
+Ready to elevate your research? Let’s make it happen Contact our team • Explo…
+<footer id="site-footer" class="w-full relative z-30 font-sans bg-[#f0efeb] pt-6 sm:pt-10 md:pt-14 pb-8 sm…">
+Research Use Only (RUO) • USA Formulated & Tested
+<span class="font-medium tracking-wide">
+Ready to elevate your research? Let’s make it happen Contact our team • Explo…
+<footer id="site-footer" class="w-full relative z-30 font-sans bg-[#f0efeb] pt-6 sm:pt-10 md:pt-14 pb-8 sm…">
+Designed & Developed by Belk Digital
+<span class="font-normal">
+Ready to elevate your research? Let’s make it happen Contact our team • Explo…
+<footer id="site-footer" class="w-full relative z-30 font-sans bg-[#f0efeb] pt-6 sm:pt-10 md:pt-14 pb-8 sm…">
+These are opportunities to improve the legibility of your content.
+Best practices
+Touch targets do not have sufficient size or spacing.
+Touch targets with sufficient size and spacing help users who may have difficulty targeting small controls to activate the targets. Learn more about touch targets.
+Failing elements
+Go to slide 1: Klow 50mg
+<button class="cursor-pointer py-1 group flex items-center" aria-label="Go to slide 1: Klow 50mg">
+Go to slide 2: GHK-Cu 50mg
+<button class="cursor-pointer py-1 group flex items-center" aria-label="Go to slide 2: GHK-Cu 50mg">
+Go to slide 2: GHK-Cu 50mg
+<button class="cursor-pointer py-1 group flex items-center" aria-label="Go to slide 2: GHK-Cu 50mg">
+Go to slide 1: Klow 50mg
+<button class="cursor-pointer py-1 group flex items-center" aria-label="Go to slide 1: Klow 50mg">
+Go to slide 3: Glow 50mg
+<button class="cursor-pointer py-1 group flex items-center" aria-label="Go to slide 3: Glow 50mg">
+Go to slide 3: Glow 50mg
+<button class="cursor-pointer py-1 group flex items-center" aria-label="Go to slide 3: Glow 50mg">
+Go to slide 2: GHK-Cu 50mg
+<button class="cursor-pointer py-1 group flex items-center" aria-label="Go to slide 2: GHK-Cu 50mg">
+
+
+
+
+----------------------
+
+96
+Best Practices
+General
+Browser errors were logged to the console
+Errors logged to the console indicate unresolved problems. They can come from network request failures and other browser concerns. Learn more about this errors in console diagnostic audit
+Source
+Description
+veracuelabs.com First party
+…chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGab…:20:99105(veracuelabs.com)
+Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings. at rX (https://veracuelabs.com/_next/static/chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGabjw98t9tnyyHtftGUXHrw3Ti:20:99106) at lu (https://veracuelabs.com/_next/static/chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGabjw98t9tnyyHtftGUXHrw3Ti:20:150147) at uf (https://veracuelabs.com/_next/static/chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGabjw98t9tnyyHtftGUXHrw3Ti:20:190837) at https://veracuelabs.com/_next/static/chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGabjw98t9tnyyHtftGUXHrw3Ti:20:185723 at ue (https://veracuelabs.com/_next/static/chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGabjw98t9tnyyHtftGUXHrw3Ti:20:185824) at uW (https://veracuelabs.com/_next/static/chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGabjw98t9tnyyHtftGUXHrw3Ti:20:212388) at MessagePort.O (https://veracuelabs.com/_next/static/chunks/0s43hcx7-3r5q.js?dpl=dpl_7dGabjw98t9tnyyHtftGUXHrw3Ti:20:60547)

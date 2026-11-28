@@ -70,7 +70,13 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return []
+    return [
+      {
+        source: '/product/10-needles',
+        destination: '/shop',
+        permanent: true,
+      },
+    ]
   },
   // Plain-text (markdown) copies of product and article pages live at the page address plus ".md",
   // the convention described at llmstxt.org. beforeFiles makes these win over the dynamic page routes.

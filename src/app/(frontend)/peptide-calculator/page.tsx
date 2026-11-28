@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { pickMessages } from '@/lib/i18n/pickMessages'
 import PeptideCalculatorPage from './PeptideCalculatorClient'
 import { getOgImageUrl } from '@/lib/utils'
-import { safeJsonLd } from '@/lib/seo/jsonLd'
+import { safeJsonLd, buildCompactOrganizationNode } from '@/lib/seo/jsonLd'
 
 const slug = 'peptide-calculator'
 const FAQ_KEYS = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'] as const
@@ -118,6 +118,7 @@ export default async function Page({
   const pageSchema = {
     '@context': 'https://schema.org',
     '@graph': [
+      buildCompactOrganizationNode(baseUrl),
       {
         '@type': 'WebPage',
         '@id': `${url}#webpage`,
@@ -133,8 +134,6 @@ export default async function Page({
   const pageMessages = pickMessages(await getMessages(), [
     'calculator.main',
     'calculator.hub',
-    'calculator.bmiBmr',
-    'calculator.creatinineClearance',
     'calculator.peptideReconstitution',
   ])
 

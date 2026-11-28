@@ -158,10 +158,10 @@ export default function PeptideCalculatorPage() {
                       </div>
                       <div>
                         <h4 className="font-heading font-bold text-sm text-neutral-900 uppercase tracking-wide">
-                          Consistent Across Sessions
+                          Consistent Across Assays
                         </h4>
                         <p className="text-xs text-neutral-600 mt-1 leading-relaxed font-normal">
-                          An accurate draw today gives you the same dose next week, so results stay comparable across your whole study.
+                          An accurate aliquot volume today gives you the same concentration next week, so replicates stay comparable across your whole study.
                         </p>
                       </div>
                     </div>
@@ -196,16 +196,16 @@ export default function PeptideCalculatorPage() {
                   <div className="p-5 sm:p-7 md:p-8 flex flex-col justify-between">
                     <div>
                       <h3 className="font-heading font-bold text-lg sm:text-xl md:text-2xl text-neutral-900 uppercase tracking-tight mb-2">
-                        No More Manual Math
+                        No More Manual Dilution Math
                       </h3>
                       <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-normal">
-                        Type in your vial mass, water volume, and target dose, and the calculator gives you the exact U-100 syringe reading.
+                        Type in your vial mass, diluent volume, and target aliquot mass, and the calculator gives you the exact solution concentration and aliquot volume.
                       </p>
                     </div>
                     
                     <div className="mt-5 pt-4 border-t border-[#b7b7a4]/30 flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
                       <span className="font-bold text-[#a5a58d] uppercase tracking-wider text-[11px]">
-                        Standardized U-100 Graduations
+                        Standardized Volumetric Graduations
                       </span>
                       <span className="font-price font-bold text-neutral-700 bg-[#f0efeb] px-2.5 py-1 rounded-lg border border-[#b7b7a4]/30">
                         &plusmn;0.01 mL Precision

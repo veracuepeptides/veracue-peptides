@@ -10,7 +10,7 @@ const CERT_HERO_IMAGES = [
   {
     src: '/veracue-images/veracue-peptides-multi-vials-collection-flatlay.webp',
     alt: 'Veracue research peptide vials arranged in a flat lay collection',
-    topic: 'Verified Lot Archive',
+    topic: 'Batch COA Documentation',
     spec: 'Dual-Method Testing',
   },
   {
@@ -101,8 +101,8 @@ export function CertificatesHero() {
         </h1>
 
         {/* 3. Sub-headline / Supporting Description */}
-        <p className="text-neutral-500 text-[11.5px] sm:text-[13px] md:text-[14.5px] max-w-2xl leading-relaxed mb-2.5 sm:mb-4 font-normal px-1 line-clamp-3 sm:line-clamp-none">
-          Look up the Certificate of Analysis for your lot before you order. Each batch is HPLC tested, and the purity result for that batch is reported on its COA.
+        <p className="text-neutral-600 text-[11.5px] sm:text-[13px] md:text-[14.5px] max-w-2xl leading-relaxed mb-2.5 sm:mb-4 font-normal px-1 line-clamp-3 sm:line-clamp-none">
+          Review published Certificate of Analysis entries below or request lot-specific HPLC and mass spectrometry documentation before you order.
         </p>
 
         {/* 4. Action HeroButtons */}

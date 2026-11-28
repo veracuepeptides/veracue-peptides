@@ -51,6 +51,8 @@ export function AnnouncementBar() {
 
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
   // The tallest height the bar has had. On a phone the rotating messages wrap to one or two lines;
   // holding the bar at the tallest keeps the page below it from moving every time the message changes.
   const [minHeight, setMinHeight] = useState<number | undefined>(undefined)
@@ -123,7 +125,7 @@ export function AnnouncementBar() {
     }
   }, [])
 
-  if (dismissed) return null
+  if (mounted && dismissed) return null
 
   const active = messages[index]
   const ActiveIcon = active.icon

@@ -6,7 +6,7 @@ import { getFeaturedImageUrl, formatPostDate } from '@/lib/blog/postDisplay'
 import { estimateReadingTime } from '@/lib/blog/readingTime'
 import { getOgImageUrl } from '@/lib/utils'
 import { BLOG_FAQS } from '@/lib/blog/blogFaqs'
-import { safeJsonLd } from '@/lib/seo/jsonLd'
+import { safeJsonLd, buildCompactOrganizationNode } from '@/lib/seo/jsonLd'
 
 const title = 'Research Peptide Blog'
 const description = 'Guides on peptide purity testing, reconstitution, storage, and lab compliance from the Veracue Labs research team.'
@@ -82,6 +82,7 @@ export default async function BlogIndexPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
+      buildCompactOrganizationNode(baseUrl),
       {
         '@type': 'WebPage',
         '@id': `${url}#webpage`,
@@ -91,7 +92,22 @@ export default async function BlogIndexPage() {
         inLanguage: 'en',
         isPartOf: { '@id': `${baseUrl}/#website` },
         publisher: { '@id': `${baseUrl}/#organization` },
+        ...(payloadPosts.length > 0 ? { mainEntity: { '@id': `${url}#itemlist` } } : {}),
       },
+      ...(payloadPosts.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${url}#itemlist`,
+              itemListElement: payloadPosts.map((p, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: p.title,
+                url: `${baseUrl}/blog/${p.slug}`,
+              })),
+            },
+          ]
+        : []),
       {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,

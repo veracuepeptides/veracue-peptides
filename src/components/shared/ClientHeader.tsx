@@ -239,7 +239,7 @@ export function ClientHeader({
         // scrolled-hidden state the capsule itself is in. The gap size comes from the bar's own
         // live-measured height (--announcement-bar-height, set by AnnouncementBar), not a guess —
         // the bar's content can wrap to extra lines on very narrow screens.
-        announcementDismissed || hidden
+        (mounted && announcementDismissed) || hidden
           ? 'top-2.5 sm:top-4'
           : 'top-[calc(var(--announcement-bar-height,2.5rem)+0.625rem)] sm:top-[calc(var(--announcement-bar-height,2.5rem)+1rem)]'
       }`}>
@@ -279,6 +279,7 @@ export function ClientHeader({
                   {/* User Account Link */}
                   <Link
                     href={isLoggedIn ? '/account' : '/login'}
+                    rel="nofollow"
                     className="text-white/90 hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/15 flex items-center justify-center cursor-pointer shrink-0"
                     title={isLoggedIn ? 'My Account' : 'Log In'}
                     aria-label="User Account"
@@ -456,6 +457,7 @@ export function ClientHeader({
                 {/* Desktop User Account Link (xl:flex) */}
                 <Link
                   href={isLoggedIn ? '/account' : '/login'}
+                  rel="nofollow"
                   className="hidden xl:flex text-white/90 hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/15 items-center justify-center cursor-pointer shrink-0"
                   title={isLoggedIn ? 'My Account' : 'Log In'}
                   aria-label="User Account"
@@ -658,7 +660,7 @@ export function ClientHeader({
                                 return (
                                   <Link
                                     key={cat.id ?? cat.slug ?? cat.name}
-                                    href={categoryShopHref(cat.name)}
+                                    href={cat.slug ? `/shop/${cat.slug}` : categoryShopHref(cat.name)}
                                     onClick={() => setActiveDropdown(null)}
                                     className="group/item p-3 rounded-xl hover:bg-white/[0.15] active:bg-white/25 transition-all duration-200 block cursor-pointer"
                                   >

@@ -104,7 +104,7 @@ export function CertificatesClient({ coas }: CertificatesClientProps) {
     {
       question: 'How is purity reported for Veracue research compounds?',
       answer:
-        'Purity is reported per batch. Every batch is analyzed by HPLC and the result is published on its Certificate of Analysis, so check the COA for the lot you are ordering.',
+        'Purity is reported per batch. Every batch is analyzed by HPLC and mass spectrometry, and you can request the Certificate of Analysis for the lot you are ordering through our contact page.',
     },
     {
       question: 'Can academic institutions request raw chromatogram CSV or CDF files?',
@@ -757,7 +757,7 @@ export function CertificatesClient({ coas }: CertificatesClientProps) {
               The 4-Stage Verification Protocol.
             </h2>
             <p className="text-white/70 text-sm sm:text-base md:text-lg leading-relaxed font-normal">
-              Each batch is analyzed by HPLC and mass spectrometry, and the results are published on its Certificate of Analysis for you to review.
+              Each batch is analyzed by HPLC and mass spectrometry, with lot-specific Certificate of Analysis reports available on request.
             </p>
           </div>
 

@@ -78,17 +78,17 @@ export function ShopHero() {
       <div className="flex flex-col items-center text-center shrink-0 w-full max-w-5xl px-3">
         {/* 1. Eyebrow Tagline */}
         <p className="font-serif tracking-[0.16em] sm:tracking-[0.24em] text-[9.5px] sm:text-[11.5px] md:text-[12px] uppercase text-neutral-700 font-normal mb-1.5 sm:mb-2">
-          Every Listing Ships With Its Own Certificate of Analysis
+          Research Use Only &bull; HPLC &amp; Mass Spectrometry Tested
         </p>
 
         {/* 2. Main Headline (H1) */}
         <h1 className="text-[22px]/[1.15] xs:text-2xl/[1.15] sm:text-3xl/[1.12] md:text-4xl/[1.1] lg:text-[44px]/[1.08] xl:text-[50px]/[1.08] font-bold tracking-[-0.03em] text-neutral-900 leading-[1.15] sm:leading-[1.12] md:leading-[1.1] lg:leading-[1.08] mb-1.5 sm:mb-2.5 font-heading text-balance max-w-4xl">
-          Research Peptides, Fully Verified and In Stock
+          Research Peptides for Laboratory Use
         </h1>
 
         {/* 3. Sub-headline / Supporting Description */}
-        <p className="text-neutral-500 text-[11.5px] sm:text-[13px] md:text-[14.5px] max-w-2xl leading-relaxed mb-2.5 sm:mb-4 font-normal px-1 line-clamp-3 sm:line-clamp-none">
-          Filter by category, check live stock, and open the COA before you order. Every batch in this catalog is HPLC tested, with the result published on its COA.
+        <p className="text-neutral-600 text-[11.5px] sm:text-[13px] md:text-[14.5px] max-w-2xl leading-relaxed mb-2.5 sm:mb-4 font-normal px-1 line-clamp-3 sm:line-clamp-none">
+          Filter by category, check live stock, and review compound specifications before you order. Lot-specific Certificate of Analysis documentation is available on request.
         </p>
 
         {/* 4. CTA Pill Button (Smooth scrolls directly to catalog) */}

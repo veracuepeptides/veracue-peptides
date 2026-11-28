@@ -71,6 +71,15 @@ export function AgeGate() {
 
   useEffect(() => {
     setHasHydrated(true)
+    // Let verified search and AI crawlers see the actual page content without an interstitial
+    // gate (per Google's age-gate guidance), while preserving the gate for human visitors.
+    const ua = navigator.userAgent || ''
+    const isCrawler =
+      /Googlebot|Google-InspectionTool|bingbot|Applebot|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User|Google-Extended/i.test(
+        ua
+      )
+    if (isCrawler) return
+
     const isVerified = /(?:^|;\s*)age_verified=true(?:;|$)/.test(document.cookie)
     if (!isVerified) {
       setIsVisible(true)
@@ -149,6 +158,9 @@ export function AgeGate() {
               src="/veracue-images/veracue-glow-50mg-water-splash-portrait.webp"
               alt="Veracue Laboratory Synthesis"
               fill
+              priority
+              fetchPriority="high"
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className={`object-cover transition-[transform,opacity,filter] duration-1000 will-change-[transform,opacity,filter] ${isDenied ? 'opacity-30 scale-110 grayscale blur-md' : 'opacity-90 hover:scale-105'}`}
             />
             <div className="absolute inset-0 bg-black/25 pointer-events-none" />
@@ -167,6 +179,8 @@ export function AgeGate() {
                 src="/veracue-images/logo-header.webp"
                 alt="Veracue Logo"
                 fill
+                priority
+                sizes="(max-width: 768px) 144px, 224px"
                 className="object-contain drop-shadow-2xl brightness-0 invert"
               />
             </motion.div>
@@ -198,33 +212,33 @@ export function AgeGate() {
                   initial="hidden"
                   animate="visible"
                   exit={{ opacity: 0, x: 20, transition: { duration: 0.3 } }}
-                  className="w-full max-w-2xl px-6 py-8 md:py-10 md:px-16 lg:px-24 flex flex-col lg:justify-center min-h-full mx-auto"
+                  className="w-full max-w-2xl px-4 sm:px-6 py-8 md:py-10 md:px-16 lg:px-24 flex flex-col lg:justify-center min-h-full mx-auto min-w-0"
                 >
-                  <div className="flex-shrink-0">
-                    <motion.p variants={itemVariants} className="font-bold tracking-[0.3em] uppercase text-[#20221c]/60 text-[10px] md:text-sm mb-3">
+                  <div className="flex-shrink-0 min-w-0">
+                    <motion.p variants={itemVariants} className="font-bold tracking-[0.22em] sm:tracking-[0.3em] uppercase text-[#20221c]/60 text-[10px] md:text-sm mb-3">
                       {t('restrictedAccess')}
                     </motion.p>
-                    <motion.h2 id="age-gate-title" variants={itemVariants} className="text-4xl md:text-5xl lg:text-7xl font-black text-[#20221c] mb-6 tracking-tighter font-heading uppercase leading-none">
+                    <motion.h2 id="age-gate-title" variants={itemVariants} className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black text-[#20221c] mb-6 tracking-tighter font-heading uppercase leading-none break-words">
                       {t('titleLine1')}<br /> {t('titleLine2')}
                     </motion.h2>
 
                     <motion.div variants={itemVariants} className="w-12 h-[4px] bg-[#cb997e] mb-8 origin-left" />
 
-                    <motion.div variants={itemVariants} className="flex flex-col sm:flex-row w-full gap-4 max-w-lg mb-10">
-                      <div className="flex-1" ref={setPrimaryAction}>
+                    <motion.div variants={itemVariants} className="flex flex-col sm:flex-row w-full gap-3 sm:gap-4 max-w-lg mb-10 min-w-0">
+                      <div className="flex-1 min-w-0" ref={setPrimaryAction}>
                         <FluidButton
                           onClick={handleVerify}
                           text={t('confirmButton')}
                           variant="dark"
                           disabled={isConfirming}
                           icon={isConfirming ? <Check size={16} strokeWidth={3} /> : undefined}
-                          className={`w-full min-w-full transition-transform duration-300 ${isConfirming ? 'scale-[0.98]' : ''}`}
+                          className={`w-full transition-transform duration-300 ${isConfirming ? 'scale-[0.98]' : ''}`}
                         />
                       </div>
                       <button
                         onClick={handleDeny}
                         disabled={isConfirming}
-                        className="flex-1 bg-transparent text-[#20221c] border-2 border-[#20221c]/20 px-6 py-4 rounded-[10px] font-bold uppercase tracking-[0.2em] text-xs md:text-sm hover:bg-black/5 hover:border-black/50 transition-all active:scale-95 duration-200 disabled:opacity-40 disabled:pointer-events-none"
+                        className="flex-1 min-w-0 bg-transparent text-[#20221c] border-2 border-[#20221c]/20 px-4 sm:px-6 py-4 rounded-[10px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-xs md:text-sm hover:bg-black/5 hover:border-black/50 transition-all active:scale-95 duration-200 disabled:opacity-40 disabled:pointer-events-none"
                       >
                         {t('denyButton')}
                       </button>

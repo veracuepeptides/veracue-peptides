@@ -7,7 +7,8 @@ import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import { Metadata } from 'next'
 import { getCategoryDisplayName } from '@/lib/categoryDisplay'
-import { safeJsonLd } from '@/lib/seo/jsonLd'
+import { safeJsonLd, buildCompactOrganizationNode } from '@/lib/seo/jsonLd'
+import { getHubForProduct } from '@/lib/seo/topicHubs'
 import { getActiveProduct } from '@/lib/products/getActiveProduct'
 import { getMessages } from 'next-intl/server'
 import { NextIntlClientProvider } from 'next-intl'
@@ -175,6 +176,9 @@ export default async function ProductPage({
   }
 
   // Map categories
+  const firstCategoryObj = Array.isArray(rawProduct.categories)
+    ? rawProduct.categories.find((cat: any) => cat && typeof cat === 'object' && cat.name)
+    : null
   const mappedCategories = rawProduct.categories?.map((cat: any) => {
     return typeof cat === 'object' ? getCategoryDisplayName(cat.name) : 'Category'
   }).filter(Boolean) || []
@@ -270,6 +274,10 @@ export default async function ProductPage({
     slug: rawProduct.slug || slug,
     subtitle: rawProduct.seoDescription || '',
     category: mappedCategories[0] || 'Product',
+    categorySlug:
+      typeof firstCategoryObj === 'object' && firstCategoryObj !== null && 'slug' in firstCategoryObj && firstCategoryObj.slug
+        ? String(firstCategoryObj.slug)
+        : undefined,
     categories: mappedCategories,
     sku: rawProduct.sku,
     weight: rawProduct.weight,
@@ -277,7 +285,7 @@ export default async function ProductPage({
     badges: rawProduct.status === 'active' ? [] : ['DRAFT'],
     description: rawProduct.description || '',
     shortDescription: rawProduct.description || rawProduct.seoDescription || '',
-    averageRating: rawProduct.averageRating || 5.0,
+    averageRating: rawProduct.averageRating || 0,
     reviewCount: rawProduct.reviewCount || 0,
 
     bulkBundles: rawProduct.bulkBundles?.map((b: any) => ({
@@ -303,6 +311,35 @@ export default async function ProductPage({
     reviews: [] as any[],
     relatedProducts: [] as any[],
     suggestedBlogs: [] as any[],
+    siblingProduct: undefined as { slug: string; name: string; isSpray: boolean } | undefined,
+    primaryGuide: undefined as { slug: string; title: string } | undefined,
+  }
+
+  // Cross-link spray <-> base product so every spray variant and base product reinforce each other.
+  const isSpraySlug = slug.endsWith('-spray')
+  const siblingSlug = isSpraySlug ? slug.replace(/-spray$/, '') : `${slug}-spray`
+  try {
+    const { docs: siblingDocs } = await payload.find({
+      collection: 'products',
+      where: {
+        and: [
+          { slug: { equals: siblingSlug } },
+          { status: { equals: 'active' } },
+          { isVisible: { equals: true } },
+        ],
+      },
+      limit: 1,
+      depth: 0,
+    })
+    if (siblingDocs[0]) {
+      productData.siblingProduct = {
+        slug: siblingDocs[0].slug,
+        name: siblingDocs[0].name,
+        isSpray: !isSpraySlug,
+      }
+    }
+  } catch {
+    // Non-fatal; skip sibling link if lookup fails
   }
 
   // Fetch related products (same category)
@@ -384,12 +421,32 @@ export default async function ProductPage({
 
   let blogDocs = relatedBlogDocs
   if (blogDocs.length < SUGGESTED_BLOG_COUNT) {
+    const hub = getHubForProduct(slug)
+    const hubGuideSlugs = (hub?.guideSlugs || []).filter(
+      (s) => !blogDocs.some((b: any) => b.slug === s)
+    )
+    if (hubGuideSlugs.length > 0) {
+      const { docs: hubBlogDocs } = await payload.find({
+        collection: 'blog-posts',
+        where: {
+          and: [
+            { status: { equals: 'published' } },
+            { slug: { in: hubGuideSlugs } },
+          ],
+        },
+        limit: SUGGESTED_BLOG_COUNT - blogDocs.length,
+        depth: 1,
+      })
+      blogDocs = [...blogDocs, ...hubBlogDocs]
+    }
+  }
+  if (blogDocs.length < SUGGESTED_BLOG_COUNT) {
     const { docs: recentBlogDocs } = await payload.find({
       collection: 'blog-posts',
       where: {
         and: [
           { status: { equals: 'published' } },
-          ...(relatedBlogDocs.length > 0 ? [{ id: { not_in: relatedBlogDocs.map((post: any) => post.id) } }] : []),
+          ...(blogDocs.length > 0 ? [{ id: { not_in: blogDocs.map((post: any) => post.id) } }] : []),
         ],
       },
       sort: '-publishedAt',
@@ -418,6 +475,12 @@ export default async function ProductPage({
   })
 
   productData.suggestedBlogs = mappedBlogs
+  if (relatedBlogDocs[0]) {
+    productData.primaryGuide = {
+      slug: relatedBlogDocs[0].slug,
+      title: relatedBlogDocs[0].title,
+    }
+  }
 
   const baseUrl = BASE_URL
   const productUrl = `${baseUrl}/product/${slug}`
@@ -498,6 +561,11 @@ export default async function ProductPage({
   const ratingCount = Number(rawProduct.reviewCount || 0)
   const ratingValue = Number(rawProduct.averageRating || 0)
 
+  const organizationNode = {
+    '@context': 'https://schema.org',
+    ...buildCompactOrganizationNode(baseUrl),
+  }
+
   const productSchema = {
     '@context': 'https://schema.org/',
     '@type': 'Product',
@@ -547,34 +615,41 @@ export default async function ProductPage({
     }))
   } : undefined
 
-  // Same label the visible breadcrumb in ProductClient shows (short name, without the
-  // parenthetical scientific name). No category level: the visible trail is Home > Shop > Product.
+  // Match the visible breadcrumb trail in ProductClient: Home > Shop > Category (when available) > Product.
   const nameMatch = String(productData.name).match(/^(.*?)\s*\(([^)]+)\)\s*$/)
   const breadcrumbName = nameMatch ? nameMatch[1].trim() : productData.name
+
+  const breadcrumbItems = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: baseUrl
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Shop',
+      item: `${baseUrl}/shop`
+    },
+    ...(productData.categorySlug && productData.category ? [{
+      '@type': 'ListItem',
+      position: 3,
+      name: productData.category,
+      item: `${baseUrl}/shop/${productData.categorySlug}`
+    }] : []),
+    {
+      '@type': 'ListItem',
+      position: productData.categorySlug && productData.category ? 4 : 3,
+      name: breadcrumbName,
+      item: productUrl
+    }
+  ]
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: baseUrl
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Shop',
-        item: `${baseUrl}/shop`
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: breadcrumbName,
-        item: productUrl
-      }
-    ]
+    itemListElement: breadcrumbItems
   }
 
   const pageMessages = pickMessages(await getMessages(), [
@@ -584,6 +659,10 @@ export default async function ProductPage({
 
   return (
     <div className="flex flex-col min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(organizationNode) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(productSchema) }}

@@ -29,11 +29,10 @@ export function BlogPostCard({
         <div className="relative w-full aspect-[16/10] rounded-xl sm:rounded-[18px] overflow-hidden mb-4 sm:mb-5 bg-zinc-900 border border-[#eddcd2]/50">
           <Image
             src={imageSrc}
-            alt=""
+            alt={title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out opacity-95 group-hover:opacity-100"
-            unoptimized
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 pointer-events-none" />
 

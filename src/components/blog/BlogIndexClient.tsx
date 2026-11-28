@@ -48,7 +48,7 @@ const DEFAULT_CATEGORIES = [
 export function BlogIndexClient({ posts }: { posts: BlogIndexPost[] }) {
   const [activeCategory, setActiveCategory] = useState(ALL_LABEL)
   const [searchQuery, setSearchQuery] = useState('')
-  const [visibleCount, setVisibleCount] = useState(6)
+  const [visibleCount, setVisibleCount] = useState(posts.length || 50)
   const [isCopied, setIsCopied] = useState(false)
   // Same scroll-hidden state ClientHeader itself uses, not a second independent listener (this
   // one was tuned to a different threshold, 140 vs the header's 120 — exactly the kind of drift
@@ -295,8 +295,8 @@ export function BlogIndexClient({ posts }: { posts: BlogIndexPost[] }) {
                       alt={spotlightPost.title}
                       fill
                       priority
+                      sizes="(max-width: 1024px) 100vw, 54vw"
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-1000 ease-out"
-                      unoptimized
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
 

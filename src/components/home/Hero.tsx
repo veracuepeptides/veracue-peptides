@@ -80,8 +80,8 @@ export function Hero() {
         </h1>
 
         {/* 3. Sub-headline / Supporting Description */}
-        <p className="text-neutral-500 text-[11.5px] sm:text-[13px] md:text-[14.5px] max-w-2xl leading-relaxed mb-2.5 sm:mb-4 font-normal px-1 line-clamp-3 sm:line-clamp-none">
-          Every batch is analyzed by HPLC and the result is published on its Certificate of Analysis, so you can check what is in the vial against what is on the label.
+        <p className="text-neutral-600 text-[11.5px] sm:text-[13px] md:text-[14.5px] max-w-2xl leading-relaxed mb-2.5 sm:mb-4 font-normal px-1 line-clamp-3 sm:line-clamp-none">
+          Veracue Labs supplies research-use-only synthetic peptides shipped from the US. Every batch is analyzed by HPLC and mass spectrometry, with lot-specific Certificate of Analysis documentation available on request.
         </p>
 
         {/* 4. CTA Pill Button */}

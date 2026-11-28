@@ -4,23 +4,19 @@ import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import { PeptideReconstitution } from './PeptideReconstitution'
-import { BmiBmrCalculator } from './BmiBmrCalculator'
 import { UnitConverter } from './UnitConverter'
-import { CreatinineClearance } from './CreatinineClearance'
 import { FadeUp } from '@/components/motion/FadeUp'
-import { Syringe, Scale, ArrowRightLeft, FlaskConical } from 'lucide-react'
+import { FlaskConical, ArrowRightLeft } from 'lucide-react'
 
-type CalculatorTab = 'reconstitution' | 'bmi' | 'unit' | 'creatinine';
+type CalculatorTab = 'reconstitution' | 'unit';
 
 export function CalculatorsHub() {
   const t = useTranslations('calculator.hub')
   const [activeTab, setActiveTab] = useState<CalculatorTab>('reconstitution');
 
   const TABS: { id: CalculatorTab; label: string; icon: React.ReactNode }[] = [
-    { id: 'reconstitution', label: t('tabReconstitution'), icon: <Syringe className="w-4 h-4" /> },
-    { id: 'bmi', label: t('tabBmiBmr'), icon: <Scale className="w-4 h-4" /> },
+    { id: 'reconstitution', label: t('tabReconstitution'), icon: <FlaskConical className="w-4 h-4" /> },
     { id: 'unit', label: t('tabUnitConverter'), icon: <ArrowRightLeft className="w-4 h-4" /> },
-    { id: 'creatinine', label: t('tabCreatinineClearance'), icon: <FlaskConical className="w-4 h-4" /> },
   ];
 
   return (
@@ -107,20 +103,6 @@ export function CalculatorsHub() {
               <PeptideReconstitution />
             </motion.div>
           )}
-          {activeTab === 'bmi' && (
-            <motion.div
-              key="bmi"
-              role="tabpanel"
-              id="calculator-panel-bmi"
-              aria-labelledby="calculator-tab-bmi"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.25 }}
-            >
-              <BmiBmrCalculator />
-            </motion.div>
-          )}
           {activeTab === 'unit' && (
             <motion.div
               key="unit"
@@ -133,20 +115,6 @@ export function CalculatorsHub() {
               transition={{ duration: 0.25 }}
             >
               <UnitConverter />
-            </motion.div>
-          )}
-          {activeTab === 'creatinine' && (
-            <motion.div
-              key="creatinine"
-              role="tabpanel"
-              id="calculator-panel-creatinine"
-              aria-labelledby="calculator-tab-creatinine"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.25 }}
-            >
-              <CreatinineClearance />
             </motion.div>
           )}
         </AnimatePresence>

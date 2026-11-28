@@ -10,19 +10,19 @@ const CALCULATOR_HERO_IMAGES = [
     src: '/veracue-images/veracue-peptides-multi-vials-collection-flatlay.webp',
     alt: 'Veracue research peptide vials arranged in a flat lay collection',
     facility: 'Reconstitution Suite',
-    label: 'U-100 Calibration',
+    label: 'Lab Concentration',
   },
   {
     src: '/veracue-images/veracue-research-grade-gloved-hand.webp',
     alt: 'Gloved hand holding a Veracue research peptide vial',
     facility: 'Solid-Phase Synthesis',
-    label: 'Microgram Precision',
+    label: 'Aliquot Precision',
   },
   {
     src: '/veracue-images/veracue-klow-50mg-pool-water-ripples.webp',
     alt: 'Veracue research peptide vial resting on rippling pool water',
     facility: 'Aqueous Dilution',
-    label: 'BAC Water Metrics',
+    label: 'Solvent Metrics',
   },
 ]
 
@@ -85,12 +85,12 @@ export function CalculatorHero() {
 
           {/* 2. Main Headline (H1) - Single line presentation on desktop */}
           <h1 className="text-[22px]/[1.15] xs:text-2xl/[1.15] sm:text-3xl/[1.12] md:text-4xl/[1.1] lg:text-[44px]/[1.08] xl:text-[50px]/[1.08] font-bold tracking-[-0.03em] text-neutral-900 leading-[1.15] sm:leading-[1.12] md:leading-[1.1] lg:leading-[1.08] mb-1.5 sm:mb-2.5 font-heading text-balance max-w-4xl">
-            Peptide Reconstitution & Dosage Calculator
+            Peptide Reconstitution &amp; Concentration Calculator
           </h1>
 
           {/* 3. Sub-headline / Supporting Description */}
-          <p className="text-neutral-500 text-[11.5px] sm:text-[13px] md:text-[14.5px] max-w-2xl leading-relaxed mb-2.5 sm:mb-4 font-normal px-1 line-clamp-3 sm:line-clamp-none">
-            Enter your vial size, bacteriostatic water volume, and target dose. This tool converts the math into an exact syringe draw, in units, instantly.
+          <p className="text-neutral-600 text-[11.5px] sm:text-[13px] md:text-[14.5px] max-w-2xl leading-relaxed mb-2.5 sm:mb-4 font-normal px-1 line-clamp-3 sm:line-clamp-none">
+            Enter your lyophilized vial mass, diluent volume, and target aliquot mass. Instantly compute solution concentration (mg/mL) and exact aliquot volume for laboratory assays.
           </p>
 
           {/* 4. Action HeroButtons */}

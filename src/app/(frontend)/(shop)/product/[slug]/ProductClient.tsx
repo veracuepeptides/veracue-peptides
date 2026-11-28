@@ -38,6 +38,7 @@ interface ProductData {
   slug: string
   subtitle: string
   category: string
+  categorySlug?: string
   categories?: string[]
   averageRating?: number
   reviewCount?: number
@@ -63,6 +64,15 @@ interface ProductData {
   shortDescription?: string
   images: string[]
   imageAlts?: string[]
+  siblingProduct?: {
+    slug: string
+    name: string
+    isSpray: boolean
+  }
+  primaryGuide?: {
+    slug: string
+    title: string
+  }
   variants: Variant[]
   coaFile?: string
   tabs: Tab[]
@@ -433,7 +443,7 @@ export function ProductClient({ product }: ProductClientProps) {
                       activeImageIndex === idx ? 'border-[#fff1e6] opacity-100' : 'border-transparent opacity-70 hover:opacity-90'
                     }`}
                   >
-                    <Image src={img} alt="" fill className="object-cover" sizes="56px" />
+                    <Image src={img} alt={`${shortName} view ${idx + 1}`} fill className="object-cover" sizes="56px" />
                   </button>
                 ))}
               </div>
@@ -452,6 +462,12 @@ export function ProductClient({ product }: ProductClientProps) {
             <Link href="/" className="hover:text-[#20221c] transition-colors">{t('home')}</Link>
             <ChevronRight size={9} className="text-[#20221c]/30" />
             <Link href="/shop" className="hover:text-[#20221c] transition-colors">{t('shop')}</Link>
+            {product.categorySlug && product.category && (
+              <>
+                <ChevronRight size={9} className="text-[#20221c]/30" />
+                <Link href={`/shop/${product.categorySlug}`} className="hover:text-[#20221c] transition-colors">{product.category}</Link>
+              </>
+            )}
             <ChevronRight size={9} className="text-[#20221c]/30" />
             <span className="text-[#20221c]">{shortName}</span>
           </div>
@@ -498,9 +514,34 @@ export function ProductClient({ product }: ProductClientProps) {
           </motion.div>
 
           {/* Short Description */}
-          <p className="text-[#20221c]/62 text-[15px] leading-relaxed max-w-[480px] mb-7">
+          <p className="text-[#20221c]/62 text-[15px] leading-relaxed max-w-[480px] mb-5">
             {product.shortDescription || product.description?.substring(0, 200) + '...'}
           </p>
+
+          {/* Contextual Cross-Links (Format Twin & Research Guide) */}
+          {(product.siblingProduct || product.primaryGuide) && (
+            <div className="flex flex-wrap gap-2 mb-6">
+              {product.siblingProduct && (
+                <Link
+                  href={`/product/${product.siblingProduct.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#eddcd2] px-3.5 py-1.5 text-xs font-semibold text-[#20221c] hover:border-[#cb997e] hover:text-[#cb997e] transition-colors"
+                >
+                  <span>
+                    {product.siblingProduct.isSpray ? 'Nasal Spray Format:' : 'Lyophilized Vial Format:'}{' '}
+                    {product.siblingProduct.name}
+                  </span>
+                </Link>
+              )}
+              {product.primaryGuide && (
+                <Link
+                  href={`/blog/${product.primaryGuide.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#eddcd2] px-3.5 py-1.5 text-xs font-semibold text-[#20221c] hover:border-[#cb997e] hover:text-[#cb997e] transition-colors"
+                >
+                  <span>Research Guide: {product.primaryGuide.title}</span>
+                </Link>
+              )}
+            </div>
+          )}
 
           {/* Spec strip — real, always-available fields (no fabricated lab claims) */}
           <div className="flex border-y border-[#b7b7a4]/35 mb-7">
@@ -749,7 +790,7 @@ export function ProductClient({ product }: ProductClientProps) {
             <div>
               <span className="text-white/70 text-[9px] sm:text-[10px] font-bold tracking-[0.28em] uppercase mb-4 block">{t('compoundProfile')}</span>
               <h2 className="font-heading font-black text-[32px]/[1.18] sm:text-[42px]/[1.14] lg:text-[52px]/[1.1] uppercase tracking-tighter text-white leading-[1.18] sm:leading-[1.14] lg:leading-[1.1] break-words">
-                {t('theScienceHeadline')}
+                Certificate of Analysis for {shortName}
               </h2>
               <p className="font-serif italic font-medium text-lg sm:text-xl text-white/80 mt-2">
                 {t('theScienceSubtitle')}
@@ -821,7 +862,7 @@ export function ProductClient({ product }: ProductClientProps) {
             <div>
               <span className="text-[#a5a58d] text-[9px] sm:text-[11px] uppercase tracking-[0.28em] font-bold mb-3 sm:mb-4 block">{t('continueExploring')}</span>
               <h2 className="font-heading text-[28px] sm:text-[36px] lg:text-[48px] leading-none font-black tracking-tight text-[#20221c] uppercase break-words">
-                {t('alsoConsidered')}
+                Related Research Compounds
               </h2>
             </div>
 
@@ -866,7 +907,7 @@ export function ProductClient({ product }: ProductClientProps) {
       {/* 2.5 FAQs Section (Moved to Bottom) */}
       {product.faqs && product.faqs.length > 0 && (
         <SharedFaqSection
-          title={t('frequentlyAsked')}
+          title={`Frequently Asked Questions: ${shortName}`}
           faqs={product.faqs}
         />
       )}
@@ -879,11 +920,11 @@ export function ProductClient({ product }: ProductClientProps) {
               <div>
                 <span className="text-[#a5732f] text-label-sm uppercase tracking-[0.2em] font-bold mb-4 block">{t('educationAndResearch')}</span>
                 <h2 className="font-heading text-[44px] sm:text-[56px] lg:text-[64px] leading-none font-black tracking-tighter text-black uppercase">
-                  {t('furtherReading')}
+                  Further Reading on {shortName}
                 </h2>
               </div>
-              <Button variant="outline" className="rounded-full font-bold border-black/20 hover:bg-black hover:text-white transition-all shadow-sm w-fit shrink-0">
-                {t('viewAllResearch')}
+              <Button asChild variant="outline" className="rounded-full font-bold border-black/20 hover:bg-black hover:text-white transition-all shadow-sm w-fit shrink-0">
+                <Link href="/blog">{t('viewAllResearch')}</Link>
               </Button>
             </div>
             

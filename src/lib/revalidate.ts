@@ -66,6 +66,7 @@ export function revalidateBlogPostPages(slug?: string | null, previousSlug?: str
       if (value) revalidatePath(`/blog/${value}`)
     }
     revalidatePath('/blog')
+    revalidatePath('/product/[slug]', 'page')
     revalidatePath('/')
   })
   revalidateFeeds()

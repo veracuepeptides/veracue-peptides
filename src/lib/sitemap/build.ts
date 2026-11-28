@@ -22,6 +22,12 @@ const STATIC_PATHS: { path: string; priority: number; changeFrequency: ChangeFre
   { path: '/blog', priority: 0.8, changeFrequency: 'daily' },
   { path: '/peptide-calculator', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/certificates', priority: 0.6, changeFrequency: 'weekly' },
+  { path: '/how-to-read-a-peptide-coa', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/hplc-vs-mass-spectrometry', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/peptide-storage-guide', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/peptide-glossary', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/are-research-peptides-legal', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/peptide-comparisons', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/about-us', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/faq', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/affiliates', priority: 0.5, changeFrequency: 'monthly' },
@@ -86,6 +92,17 @@ export async function loadSitemapEntries(): Promise<SitemapEntry[]> {
       const path = `/product/${product.slug}`
       const lastModified = product.updatedAt ? new Date(product.updatedAt) : undefined
       entries.push(entry(path, { lastModified, priority: 0.8, changeFrequency: 'weekly' }))
+    }
+
+    const { docs: categories } = await payload.find({
+      collection: 'categories',
+      where: { isVisible: { equals: true } },
+      limit: 100,
+      depth: 0,
+    })
+    for (const cat of categories) {
+      if (!cat.slug) continue
+      entries.push(entry(`/shop/${cat.slug}`, { priority: 0.7, changeFrequency: 'weekly' }))
     }
   } catch (error) {
     console.error('sitemap: failed to fetch products', error)

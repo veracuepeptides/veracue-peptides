@@ -614,7 +614,7 @@
       "failedToUpdateWishlist": "Failed to update wishlist",
       "unexpectedError": "An unexpected error occurred.",
       "sale": "Sale",
-      "experiencePureBenefits": "Experience the pure benefits of {name}.",
+      "experiencePureBenefits": "Laboratory specifications for {name}.",
       "viewProduct": "View {name}"
     },
     "productReviews": {
@@ -2046,8 +2046,8 @@
       "card1Title": "Same Spec, No Exceptions",
       "card1Text": "The same purity and identity specification applies to every lot, with no exceptions for scale or speed.",
       "card2Label": "Our Approach",
-      "card2Title": "Documentation Ships With the Product",
-      "card2Text": "Documentation ships with the product, not on request only, so verification never depends on asking twice.",
+      "card2Title": "Documentation Available on Request",
+      "card2Text": "Lot-specific Certificate of Analysis documentation is available on request before or after ordering, so you can verify batch data anytime.",
       "card3Label": "Research Integrity",
       "card3Title": "Research Integrity and Transparency",
       "card3Text": "Compliance isn't an afterthought here. Every peptide we supply is manufactured to a defined purity and identity specification, checked with standard analytical methods, and paired with documentation you can request before you ever place an order. We put our compliance position in plain text instead of fine print, because a supplier confident in its quality control has nothing to hide about how that control actually works. Transparency isn't a marketing claim. It's the operating model."
@@ -2154,11 +2154,11 @@
   },
   "calculator": {
     "page": {
-      "metaTitle": "Peptide Calculator: Dosage & Reconstitution Tool",
-      "metaDescription": "Use our free peptide calculator to get your exact dosage in seconds. Enter vial size, BAC water volume, and desired mcg - and see exactly how many units to draw.",
+      "metaTitle": "Peptide Reconstitution & Concentration Calculator",
+      "metaDescription": "Calculate peptide solution concentration (mg/mL and mcg/mL), solvent dilution volume, and aliquot pull volumes for laboratory research in seconds.",
       "webApp": {
-        "name": "Peptide Reconstitution & Research Calculators Hub",
-        "description": "Free online research calculators including peptide reconstitution dosage, BMI/BMR, unit conversion, and Creatinine Clearance."
+        "name": "Veracue Labs Peptide Reconstitution & Concentration Calculator",
+        "description": "Free laboratory peptide reconstitution, solution concentration, and unit conversion tool for in-vitro research."
       },
       "breadcrumb": {
         "home": "Home",
@@ -2166,7 +2166,7 @@
       }
     },
     "hub": {
-      "tabReconstitution": "Reconstitution",
+      "tabReconstitution": "Reconstitution & Concentration",
       "tabBmiBmr": "BMI & BMR",
       "tabUnitConverter": "Unit Converter",
       "tabCreatinineClearance": "Creatinine Clearance"
@@ -2176,15 +2176,15 @@
       "titleReconstitution": "Reconstitution",
       "guideLink": "Not sure how to use this? Read the guide ↓",
       "resetCalculator": "Reset Calculator",
-      "requiredDraw": "Required Draw",
-      "drawVolume": "Draw Volume",
+      "requiredDraw": "Aliquot Volume",
+      "drawVolume": "Pull Volume",
       "concentration": "Concentration",
-      "doseExceedsCapacity": "Dose volume ({doseVolume}ml) exceeds syringe capacity ({syringeVolume}ml).",
-      "syringeCapacity": "Syringe Capacity",
+      "doseExceedsCapacity": "Aliquot volume ({doseVolume}ml) exceeds vessel capacity ({syringeVolume}ml).",
+      "syringeCapacity": "Vessel / Syringe Capacity",
       "peptideInVial": "Peptide in Vial (MG/MCG)",
-      "bacteriostaticWater": "Bacteriostatic Water (ML)",
-      "targetDose": "Target Dose",
-      "disclaimer": "For theoretical research calibration only. Products are strictly for laboratory use and not intended for human consumption, diagnosis, or therapeutic purposes."
+      "bacteriostaticWater": "Diluent Volume (ML)",
+      "targetDose": "Target Aliquot Mass",
+      "disclaimer": "For theoretical laboratory concentration and dilution arithmetic only. Products are strictly for in-vitro research use and not intended for human or veterinary consumption, diagnosis, or therapeutic purposes."
     },
     "bmiBmr": {
       "titleBmiBmr": "BMI & BMR",
@@ -2238,46 +2238,46 @@
     "main": {
       "faq": {
         "title": "Calculator FAQ",
-        "description": "Common questions about peptide reconstitution and dosing mathematics.",
+        "description": "Common questions about peptide reconstitution, solution concentration, and laboratory dilution math.",
         "q1": {
-          "question": "How much bacteriostatic water do I add to a 5mg peptide vial?",
-          "answer": "The standard ratio for a 5mg peptide vial is 2mL of bacteriostatic water. This creates a concentration of 2.5mg/mL, where every 0.1mL (10 units on a U-100 insulin syringe) delivers exactly 250mcg. Using a different water volume changes that number, so recalculate with the peptide calculator above whenever your ratio changes."
+          "question": "How do I calculate concentration when adding diluent to a 5 mg peptide vial?",
+          "answer": "Divide the total peptide mass (5 mg or 5,000 mcg) by the diluent volume. Adding 2 mL of solvent yields a concentration of 2.5 mg/mL (2,500 mcg/mL), meaning each 0.1 mL aliquot contains 250 mcg of peptide. Changing the solvent volume scales the concentration proportionally."
         },
         "q2": {
-          "question": "How many units is 250mcg on an insulin syringe?",
-          "answer": "The number of units for a 250mcg dose depends on your reconstitution ratio. For a 5mg vial mixed with 2mL of BAC water, 250mcg equals exactly 10 units (0.1mL) on a U-100 syringe. Use the peptide dosage calculator to find the precise unit count for your specific vial and water volume."
+          "question": "How much volume corresponds to 250 mcg in a 2.5 mg/mL stock solution?",
+          "answer": "In a 2.5 mg/mL (2,500 mcg/mL) stock solution, a 250 mcg aliquot occupies 0.10 mL (100 µL), or 10 divisions on a standard 1.0 mL 100-division graduated scale. Use the concentration calculator above to compute the exact aliquot volume for any vial mass and diluent volume."
         },
         "q3": {
-          "question": "What is the difference between a U-100 and U-40 syringe for peptide dosing?",
-          "answer": "A U-100 syringe contains 100 units per 1mL. A U-40 syringe contains only 40 units per 1mL. Nearly all peptide research sessions use U-100 syringes. Drawing to the same tick mark on a U-40 syringe delivers 2.5 times more volume than a U-100, which is exactly how dosing errors happen when the syringe type goes unchecked."
+          "question": "What is the difference between a 100-division/mL and 40-division/mL graduated scale?",
+          "answer": "A 100-division/mL scale has 100 graduations per 1.0 mL (0.01 mL per division), whereas a 40-division/mL scale has 40 graduations per 1.0 mL (0.025 mL per division). Reading the same graduation mark on a 40-division scale delivers 2.5 times more volume than on a 100-division scale, so always verify vessel graduations before pipetting or transferring aliquots."
         },
         "q4": {
-          "question": "Do you shake or roll a peptide vial after adding bacteriostatic water?",
-          "answer": "Always roll, never shake. Shaking a peptide vial creates mechanical stress that can disrupt the amino acid chains in the compound. Instead, gently roll the vial between your palms in a smooth, circular motion until the lyophilized powder is fully dissolved in the bacteriostatic water."
+          "question": "Should a lyophilized peptide vial be shaken or swirled after adding solvent?",
+          "answer": "Always swirl or roll gently—never shake vigorously. Vigorous agitation introduces mechanical shear and foaming that can denature or aggregate delicate peptide chains. Gently roll the vial between gloved palms or swirl slowly until the lyophilized cake dissolves completely."
         },
         "q5": {
-          "question": "How long does a reconstituted peptide last in the refrigerator?",
-          "answer": "Most peptide solutions reconstituted with bacteriostatic water remain stable for 28–30 days when stored at 2–8°C (standard refrigerator temperature). After this window, degradation accelerates. For extended storage, some researchers prefer to keep unreconstituted lyophilized peptides frozen and reconstitute only what is needed per research session."
+          "question": "How long does a reconstituted peptide solution remain stable in cold storage?",
+          "answer": "Many peptide solutions reconstituted with bacteriostatic water remain stable for roughly 28 to 30 days at 2–8°C, depending on sequence and pH. For longer-term laboratory storage, keep unreconstituted lyophilized vials frozen at -20°C and prepare fresh working aliquots only as needed."
         },
         "q6": {
-          "question": "How much BAC water should I use for a 10mg peptide vial?",
-          "answer": "For a 10mg vial, adding 2mL of bacteriostatic water creates a 5mg/mL concentration, where a 250mcg dose equals 5 units on a U-100 syringe. Adding 5mL instead creates a 2mg/mL concentration, where the same dose equals 12.5 units, which is easier to measure precisely. Use the peptide reconstitution calculator above to find the optimal ratio for your dose range."
+          "question": "What concentration does 2 mL vs 5 mL of solvent produce in a 10 mg vial?",
+          "answer": "Adding 2 mL of solvent to a 10 mg vial produces a 5.0 mg/mL (5,000 mcg/mL) stock solution, where 250 mcg equals 0.05 mL (50 µL). Adding 5 mL produces a 2.0 mg/mL (2,000 mcg/mL) solution, where 250 mcg equals 0.125 mL (125 µL)—a larger, easier-to-pipette aliquot volume."
         },
         "q7": {
-          "question": "What is peptide reconstitution?",
-          "answer": "Peptide reconstitution is the process of dissolving a lyophilized (freeze-dried) peptide powder into a sterile liquid carrier, typically bacteriostatic water, to create a solution ready for research use. The ratio of peptide to water sets the concentration of the final solution, which is what determines how many syringe units correspond to any given dose."
+          "question": "What is peptide reconstitution in a laboratory setting?",
+          "answer": "Peptide reconstitution is the process of dissolving a freeze-dried (lyophilized) peptide cake into an appropriate sterile solvent—such as bacteriostatic water, sterile water, or a dilute acetic acid buffer—to prepare a known stock concentration for in-vitro assays."
         },
         "q8": {
-          "question": "How do I convert mcg to mg for peptide dosing?",
-          "answer": "To convert micrograms (mcg) to milligrams (mg), divide by 1,000. For example, 500mcg = 0.5mg. To convert mg to mcg, multiply by 1,000. So a 5mg vial contains 5,000mcg of peptide. This conversion is the foundation of all peptide dosage calculations."
+          "question": "How do I convert micrograms (mcg) to milligrams (mg) for dilution math?",
+          "answer": "Divide micrograms (mcg) by 1,000 to get milligrams (mg)—for example, 500 mcg = 0.5 mg. Multiply milligrams by 1,000 to get micrograms, so a 5 mg vial equals 5,000 mcg. Consistent mass units are essential before applying C1V1 = C2V2 dilution equations."
         },
         "q9": {
-          "question": "Can I use sterile water instead of bacteriostatic water for peptides?",
-          "answer": "Sterile water can technically dissolve peptides, but it lacks the 0.9% benzyl alcohol preservative found in bacteriostatic water. Without that preservative, microbial growth becomes possible and the reconstituted solution's shelf life drops sharply, typically to 24 hours. For any research session extending beyond a single day, bacteriostatic water is strongly preferred."
+          "question": "When is sterile water used instead of bacteriostatic water as a peptide solvent?",
+          "answer": "Sterile water contains no antimicrobial preservative, so reconstituted solutions are typically used within 24 hours or immediately aliquoted and frozen at -20°C to -80°C. Bacteriostatic water contains 0.9% benzyl alcohol as a preservative for multi-day refrigerated stock solutions when compatible with the assay."
         },
         "q10": {
-          "question": "Why does the BAC water volume I add matter for dosing accuracy?",
-          "answer": "The volume of bacteriostatic water you add sets your peptide solution's concentration, and that concentration is what determines how many syringe units correspond to your target dose. Using inconsistent water volumes across sessions creates inconsistent dosing, even with the same vial. Always note the exact water volume used and recalculate with the peptide calculator if you change your reconstitution ratio."
+          "question": "Why does exact diluent volume matter for analytical reproducibility?",
+          "answer": "The final stock concentration (C = mass / volume) depends directly on the exact solvent volume added. Small pipetting errors during reconstitution propagate into every downstream dilution and assay replicate, so record the exact diluent volume on the vial label."
         }
       }
     }

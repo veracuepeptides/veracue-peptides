@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
@@ -21,7 +22,8 @@ import { splitFirstParagraph } from '@/lib/blog/splitContent'
 import { getFeaturedImageUrl, formatPostDate } from '@/lib/blog/postDisplay'
 import { toShopCardProduct } from '@/lib/shop/cardProduct'
 import { encodeImageUrl, getOgImageUrl, toAbsoluteUrl } from '@/lib/utils'
-import { safeJsonLd } from '@/lib/seo/jsonLd'
+import { safeJsonLd, buildCompactOrganizationNode } from '@/lib/seo/jsonLd'
+import { getSiblingGuideSlugs } from '@/lib/seo/topicHubs'
 
 // The root layout title template appends the brand, so strip any brand suffix already
 // present in CMS-authored titles.
@@ -132,7 +134,22 @@ export default async function BlogPostPage({
     notFound()
   }
 
-  const [{ docs: relatedDocs }, authorProfile] = await Promise.all([
+  const siblingSlugs = getSiblingGuideSlugs(slug, 3)
+
+  const [{ docs: hubRelatedDocs }, { docs: categoryRelatedDocs }, authorProfile] = await Promise.all([
+    siblingSlugs.length > 0
+      ? payload.find({
+          collection: 'blog-posts',
+          where: {
+            and: [
+              { slug: { in: siblingSlugs } },
+              { status: { equals: 'published' } },
+            ],
+          },
+          limit: 3,
+          depth: 1,
+        })
+      : Promise.resolve({ docs: [] as any[] }),
     payload.find({
       collection: 'blog-posts',
       where: {
@@ -149,16 +166,28 @@ export default async function BlogPostPage({
     getAuthorProfile(),
   ])
 
-  let relatedPosts = relatedDocs
-  if (relatedPosts.length === 0) {
+  let relatedPosts: any[] = [...hubRelatedDocs]
+  for (const doc of categoryRelatedDocs) {
+    if (relatedPosts.length >= 3) break
+    if (!relatedPosts.some((r) => r.slug === doc.slug)) {
+      relatedPosts.push(doc)
+    }
+  }
+  if (relatedPosts.length < 3) {
     const { docs } = await payload.find({
       collection: 'blog-posts',
-      where: { and: [{ slug: { not_equals: slug } }, { status: { equals: 'published' } }] },
+      where: {
+        and: [
+          { slug: { not_equals: slug } },
+          { status: { equals: 'published' } },
+          ...(relatedPosts.length > 0 ? [{ slug: { not_in: relatedPosts.map((r) => r.slug) } }] : []),
+        ],
+      },
       sort: '-publishedAt',
-      limit: 3,
+      limit: 3 - relatedPosts.length,
       depth: 1,
     })
-    relatedPosts = docs
+    relatedPosts = [...relatedPosts, ...docs]
   }
 
   const readTime = post.readTime || estimateReadingTime(post.content)
@@ -192,20 +221,34 @@ export default async function BlogPostPage({
   })
 
   const authorDisplayName = authorProfile?.name || 'Veracue Research Team'
-  const authorNode = /team/i.test(authorDisplayName)
-    ? {
-        '@type': 'Organization',
-        '@id': `${baseUrl}/#organization`,
-        name: authorDisplayName,
-        url: baseUrl,
-      }
-    : { '@type': 'Person', name: authorDisplayName }
+  const authorNode = {
+    '@type': 'Organization',
+    '@id': `${baseUrl}/#organization`,
+    name: authorDisplayName,
+    url: baseUrl,
+  }
   const wordCount = countWords(post.content)
   const postDescription = post.meta?.description || post.excerpt || undefined
+  const modifiedIso =
+    post.updatedAt && new Date(post.updatedAt).getTime() > new Date(isoDate).getTime()
+      ? new Date(post.updatedAt).toISOString()
+      : isoDate
+
+  // Filter out human-use / dosing terms from schema keywords to keep RUO compliance intact.
+  const ruoSafeKeywords = Array.isArray(post.keywords)
+    ? post.keywords.filter((k: any) => !/\b(dosage|dose|side effects?|weight loss|benefits?)\b/i.test(String(k)))
+    : typeof post.keywords === 'string'
+      ? post.keywords
+          .split(',')
+          .map((k: string) => k.trim())
+          .filter((k: string) => k && !/\b(dosage|dose|side effects?|weight loss|benefits?)\b/i.test(k))
+          .join(', ') || undefined
+      : undefined
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
+      buildCompactOrganizationNode(baseUrl),
       {
         '@type': 'BlogPosting',
         '@id': `${postUrl}#article`,
@@ -217,9 +260,9 @@ export default async function BlogPostPage({
         // be an absolute R2 URL — only prefix baseUrl if it's relative, never re-encode.
         image: toAbsoluteUrl(baseUrl, featuredImageUrl),
         datePublished: isoDate,
-        dateModified: post.updatedAt ? new Date(post.updatedAt).toISOString() : isoDate,
+        dateModified: modifiedIso,
         articleSection: post.category || undefined,
-        keywords: post.keywords || undefined,
+        ...(ruoSafeKeywords ? { keywords: ruoSafeKeywords } : {}),
         author: authorNode,
         publisher: { '@id': `${baseUrl}/#organization` },
         mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
@@ -318,6 +361,24 @@ export default async function BlogPostPage({
                       : undefined
                   }
                 />
+
+                <div className="bg-white rounded-2xl border border-[#eddcd2] p-5 sm:p-6 flex flex-wrap gap-2.5 items-center">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#a5a58d] mr-2">
+                    Lab Resources:
+                  </span>
+                  <Link href="/how-to-read-a-peptide-coa" className="rounded-full bg-[#f0efeb] border border-[#eddcd2] px-3.5 py-1.5 text-xs font-semibold text-[#20221c] hover:border-[#cb997e] transition-colors">
+                    How to Read a COA
+                  </Link>
+                  <Link href="/peptide-comparisons" className="rounded-full bg-[#f0efeb] border border-[#eddcd2] px-3.5 py-1.5 text-xs font-semibold text-[#20221c] hover:border-[#cb997e] transition-colors">
+                    Peptide Comparisons
+                  </Link>
+                  <Link href="/peptide-calculator" className="rounded-full bg-[#f0efeb] border border-[#eddcd2] px-3.5 py-1.5 text-xs font-semibold text-[#20221c] hover:border-[#cb997e] transition-colors">
+                    Concentration Calculator
+                  </Link>
+                  <Link href="/are-research-peptides-legal" className="rounded-full bg-[#f0efeb] border border-[#eddcd2] px-3.5 py-1.5 text-xs font-semibold text-[#20221c] hover:border-[#cb997e] transition-colors">
+                    RUO &amp; Legal Overview
+                  </Link>
+                </div>
             </div>
           </article>
         </div>

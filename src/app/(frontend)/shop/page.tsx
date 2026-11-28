@@ -7,7 +7,7 @@ import { getTranslations, getMessages } from 'next-intl/server'
 import { NextIntlClientProvider } from 'next-intl'
 import { pickMessages } from '@/lib/i18n/pickMessages'
 import { getShopProducts } from '../(shop)/actions'
-import { safeJsonLd } from '@/lib/seo/jsonLd'
+import { safeJsonLd, buildCompactOrganizationNode } from '@/lib/seo/jsonLd'
 import { ShopDirectory } from '@/components/shop/ShopDirectory'
 import { groupProductsForDirectory, type DirectoryGroup } from '@/lib/shop/directory'
 
@@ -35,8 +35,8 @@ const SHOP_FAQ_KEYS = [
 ]
 
 // No brand suffix: the root title template appends " | Veracue Labs".
-const title = 'Shop Research Peptides | HPLC Verified'
-const description = 'Browse research peptides for laboratory use only. Product pages show batch Certificate of Analysis details, HPLC purity data, pricing, and stock from a U.S. supplier.'
+const title = 'Shop Research Peptides | HPLC Tested'
+const description = 'Browse research peptides for laboratory use only. View compound identifiers, HPLC and MS testing methods, pricing, and stock from a U.S. supplier.'
 
 export async function generateMetadata({
   params,
@@ -202,7 +202,7 @@ export default async function ShopPage() {
                   ]
                 : []),
               { '@id': `${siteUrl}/#website` },
-              { '@id': `${siteUrl}/#organization` },
+              buildCompactOrganizationNode(siteUrl),
               {
                 '@type': 'FAQPage',
                 '@id': `${siteUrl}/shop#faq`,

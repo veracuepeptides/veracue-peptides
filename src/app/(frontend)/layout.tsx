@@ -10,7 +10,6 @@ import { SmoothScroll } from '@/components/shared/SmoothScroll'
 import { Toaster } from '@/components/ui/sonner'
 import { GlobalNavigationSpinner } from '@/components/shared/GlobalNavigationSpinner'
 import { AgeGate } from '@/components/shared/AgeGate'
-import { HomePreloaderWrapper } from '@/components/home/HomePreloaderWrapper'
 import { getOgImageUrl } from '@/lib/utils'
 import { fontVariables } from '@/lib/fonts'
 import { pickMessages, GLOBAL_MESSAGE_KEYS } from '@/lib/i18n/pickMessages'
@@ -82,8 +81,8 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         <meta name="google" content="notranslate" />
         {GA_MEASUREMENT_ID && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
-            <Script id="ga4-init" strategy="afterInteractive">
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="lazyOnload" />
+            <Script id="ga4-init" strategy="lazyOnload">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
@@ -94,7 +93,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           </>
         )}
         {process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID && (
-          <Script id="microsoft-clarity-init" strategy="afterInteractive">
+          <Script id="microsoft-clarity-init" strategy="lazyOnload">
             {`
               (function(c,l,a,r,i,t,y){
                   c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -119,7 +118,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
                     not just rely on the overflow:hidden it also sets directly. */}
                 <AgeGate />
                 <LayoutClientWrapper header={<Header />} footer={<Footer />}>
-                  <HomePreloaderWrapper>{children}</HomePreloaderWrapper>
+                  {children}
                 </LayoutClientWrapper>
                 <Toaster />
               </SmoothScroll>

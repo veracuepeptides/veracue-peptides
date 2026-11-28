@@ -38,6 +38,10 @@ export const faqData: FaqCategoryType[] = [
     "category": "LEGALITY & COMPLIANCE",
     "items": [
       {
+        "question": "Who can buy research peptides? (Account Requirements)",
+        "answer": "<p><span style=\"font-weight: 400;\">Qualified researchers, academic laboratories, and institutional buyers aged 18 or older in the United States may purchase research peptides from Veracue Labs.</span></p>\r\n<p><span style=\"font-weight: 400;\"></span></p>\r\n<p><span style=\"font-weight: 400;\">No medical prescription is required because RUO reagents are not drugs; however, every account and checkout requires confirmation that materials are used exclusively for non-clinical laboratory research. See our <a href=\"/are-research-peptides-legal\">RUO Compliance &amp; Legality Guide</a> for full details.</span></p>"
+      },
+      {
         "question": "Are research peptides legal to purchase in the USA?",
         "answer": "<p><span style=\"font-weight: 400;\">Yes. Buying a compound labeled and sold strictly for laboratory research is legal in the USA.</span></p>\r\n<p><span style=\"font-weight: 400;\"></span></p>\r\n<p><span style=\"font-weight: 400;\">That legality rests on the RUO label and the actual use matching, on both sides of the transaction.</span></p>"
       },

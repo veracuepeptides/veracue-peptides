@@ -19,9 +19,9 @@ const ApplePayBadge = () => (
   </div>
 )
 
-const PayPalBadge = () => (
-  <span className="font-bold italic text-sm sm:text-base tracking-tight leading-none select-none" title="PayPal">
-    PayPal
+const ZelleBadge = () => (
+  <span className="font-bold text-sm sm:text-base tracking-tight leading-none select-none" title="Zelle">
+    Zelle
   </span>
 )
 
@@ -254,15 +254,19 @@ const FooterContent = () => {
                   </p>
                   <nav aria-label="Shop" className="flex flex-col gap-2.5">
                     {[
-                      { label: 'Shop All Peptides', href: '/shop' },
-                      { label: 'Certificates (COA)', href: '/certificates' },
-                      { label: 'Peptide Calculator', href: '/peptide-calculator' },
-                      { label: 'Research Articles', href: '/blog' },
-                      { label: 'Client Account', href: '/account' },
+                      { label: 'Shop All Peptides', href: '/shop', nofollow: false },
+                      { label: 'Certificates (COA)', href: '/certificates', nofollow: false },
+                      { label: 'How to Read a COA', href: '/how-to-read-a-peptide-coa', nofollow: false },
+                      { label: 'HPLC vs Mass Spec', href: '/hplc-vs-mass-spectrometry', nofollow: false },
+                      { label: 'Peptide Calculator', href: '/peptide-calculator', nofollow: false },
+                      { label: 'Peptide Comparisons', href: '/peptide-comparisons', nofollow: false },
+                      { label: 'Research Articles', href: '/blog', nofollow: false },
+                      { label: 'Client Account', href: '/account', nofollow: true },
                     ].map((link) => (
                       <Link
                         key={link.label}
                         href={link.href}
+                        rel={link.nofollow ? 'nofollow' : undefined}
                         className="text-[#20221c]/70 hover:text-[#20221c] text-sm sm:text-[15px] font-normal leading-relaxed hover:translate-x-1 transition-all duration-150 block py-0.5"
                       >
                         {link.label}
@@ -278,15 +282,19 @@ const FooterContent = () => {
                   </p>
                   <nav aria-label="Company" className="flex flex-col gap-2.5">
                     {[
-                      { label: 'About Veracue', href: '/about-us' },
-                      { label: 'Help & FAQ', href: '/faq' },
-                      { label: 'Affiliate Program', href: '/affiliates' },
-                      { label: 'Contact Us', href: '/contact-us' },
-                      { label: 'Shopping Cart', href: '/cart' },
+                      { label: 'About Veracue', href: '/about-us', nofollow: false },
+                      { label: 'Storage Guide', href: '/peptide-storage-guide', nofollow: false },
+                      { label: 'Peptide Glossary', href: '/peptide-glossary', nofollow: false },
+                      { label: 'RUO Legality Guide', href: '/are-research-peptides-legal', nofollow: false },
+                      { label: 'Help & FAQ', href: '/faq', nofollow: false },
+                      { label: 'Affiliate Program', href: '/affiliates', nofollow: false },
+                      { label: 'Contact Us', href: '/contact-us', nofollow: false },
+                      { label: 'Shopping Cart', href: '/cart', nofollow: true },
                     ].map((link) => (
                       <Link
                         key={link.label}
                         href={link.href}
+                        rel={link.nofollow ? 'nofollow' : undefined}
                         className="text-[#20221c]/70 hover:text-[#20221c] text-sm sm:text-[15px] font-normal leading-relaxed hover:translate-x-1 transition-all duration-150 block py-0.5"
                       >
                         {link.label}
@@ -347,10 +355,10 @@ const FooterContent = () => {
           {/* ================================================================== */}
           <div className="mt-14 sm:mt-18 md:mt-24 pt-6 sm:pt-8 border-t border-[#eddcd2]/80 flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-4">
             
-            {/* Payment Method Badges (Monochrome Sleek Icons) */}
+            {/* Payment Method Badges (Matches Checkout: Card, Apple Pay / Stripe Link, Zelle) */}
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-5 sm:gap-8 text-[#20221c]/80 hover:text-[#20221c] transition-colors">
               <ApplePayBadge />
-              <PayPalBadge />
+              <ZelleBadge />
               <MastercardBadge />
               <VisaBadge />
             </div>
@@ -394,7 +402,7 @@ const FooterContent = () => {
 
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
               <span className="font-medium tracking-wide">
-                Research Use Only (RUO) &bull; USA Formulated &amp; Tested
+                Research Use Only (RUO) &bull; Laboratory Grade Reagents
               </span>
               <span className="font-normal">
                 {t('designedBy')}{' '}
