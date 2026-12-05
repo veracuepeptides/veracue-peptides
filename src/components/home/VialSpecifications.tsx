@@ -187,7 +187,7 @@ export function VialSpecifications() {
 
           {/* Subtitle */}
           <p className="text-neutral-900/85 text-sm sm:text-base md:text-lg leading-relaxed font-sans mt-3 sm:mt-4 max-w-2xl mx-auto">
-            Each batch is HPLC tested and checked for identity, and the results are published on its Certificate of Analysis before you order.
+            Each batch is HPLC tested and checked for identity, and the results are documented on a Certificate of Analysis you can request before you order.
           </p>
         </div>
 

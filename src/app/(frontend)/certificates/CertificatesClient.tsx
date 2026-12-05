@@ -142,7 +142,7 @@ export function CertificatesClient({ coas }: CertificatesClientProps) {
                     Purity Reporting
                   </span>
                   <p className="text-[10px] xs:text-[11px] sm:text-xs text-neutral-600 leading-relaxed">
-                    Every batch is analyzed by HPLC and the result is published on its COA.
+                    Every batch is analyzed by HPLC and the result is documented on its COA, available on request.
                   </p>
                 </div>
               </div>

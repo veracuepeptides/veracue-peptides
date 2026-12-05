@@ -23,12 +23,16 @@ export function buildCompactOrganizationNode(baseUrl: string) {
     '@type': 'Organization',
     '@id': `${baseUrl}/#organization`,
     name: 'Veracue Labs',
+    alternateName: ['Veracue', 'Veracue Lab', identity.legalName],
     legalName: identity.legalName,
     url: baseUrl,
+    foundingDate: '2026-10',
+    description: 'Supplier of research-use-only synthetic peptides for laboratory research.',
     email: identity.supportEmail,
     logo: {
       '@type': 'ImageObject',
-      url: `${baseUrl}/veracue-images/logo-header.webp`,
+      // Same file the homepage Organization node uses, so the shared @id never carries two different logos.
+      url: `${baseUrl}/veracue-images/logo-header.png`,
     },
     ...optional,
   }

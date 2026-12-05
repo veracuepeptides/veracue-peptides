@@ -24,8 +24,8 @@ const AFFILIATE_RESEARCH_PILLARS: AffiliateResearchPillar[] = [
     scriptTitle: 'Pure Synthesis',
     heading: 'HPLC Tested Per Batch',
     description:
-      'Every batch is analyzed by HPLC and the result is published on a public COA, so what you recommend is backed by real documentation, not a claim.',
-    spec: 'Batch HPLC Data • Purity on Every COA',
+      'Every batch is analyzed by HPLC and the result is documented on a COA that is available on request, so what you recommend is backed by real documentation, not a claim.',
+    spec: 'Batch HPLC Data • COA on Request',
     image: '/veracue-images/veracue-klow-50mg-sunlit-water-ripples.webp',
     icon: ShieldCheck,
   },

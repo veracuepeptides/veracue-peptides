@@ -32,12 +32,12 @@ const FAQS = [
   {
     question: 'Are research peptides legal to buy in the United States?',
     answer:
-      'Synthetic peptides labeled and sold strictly for Research Use Only (RUO) are legal to purchase in the US for legitimate in-vitro laboratory, analytical, and academic research—provided they are not controlled substances and are not marketed, labeled, or intended for human or veterinary use.',
+      'Synthetic peptides labeled and sold strictly for Research Use Only (RUO) are legal to purchase in the US for legitimate in-vitro laboratory, analytical, and academic research, provided they are not controlled substances and are not marketed, labeled, or intended for human or veterinary use.',
   },
   {
     question: 'Who can buy research peptides and what are the account requirements?',
     answer:
-      'Buyers must be at least 18 years old, located within the United States, and confirm at checkout that all materials will be used solely for non-clinical laboratory research. No medical prescription is required for RUO reagents because they are not drugs or clinical products.',
+      'Buyers must be at least 18 years old, located within the United States, and acknowledge at checkout (by completing the purchase) that the products are for Research Use Only and not for human or veterinary use. No medical prescription is required for RUO reagents because they are not drugs or clinical products.',
   },
   {
     question: 'What is the difference between RUO peptides and FDA-approved peptides?',

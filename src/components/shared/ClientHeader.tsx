@@ -44,7 +44,7 @@ import dynamic from 'next/dynamic'
 import { useSession } from 'next-auth/react'
 import { SearchOverlay } from './SearchOverlay'
 import { getCategoryDisplayName } from '@/lib/categoryDisplay'
-import { categoryIconKey, categoryShopHref, type CategoryIconKey } from '@/lib/shop/categoryLinks'
+import { categoryIconKey, categoryHref, type CategoryIconKey } from '@/lib/shop/categoryLinks'
 
 const CartDrawer = dynamic(() => import('@/components/cart/CartDrawer').then(mod => mod.CartDrawer), { ssr: false })
 
@@ -419,11 +419,11 @@ export function ClientHeader({
                 <Link 
                   href="/" 
                   className="flex items-center justify-center hover:opacity-90 transition-opacity py-1 max-w-full"
-                  aria-label="Veracue Home"
+                  aria-label="Veracue Labs Home"
                 >
                   <Image
                     src="/veracue-images/logo-header.webp"
-                    alt="Veracue"
+                    alt="Veracue Labs"
                     width={180}
                     height={60}
                     priority
@@ -660,7 +660,7 @@ export function ClientHeader({
                                 return (
                                   <Link
                                     key={cat.id ?? cat.slug ?? cat.name}
-                                    href={cat.slug ? `/shop/${cat.slug}` : categoryShopHref(cat.name)}
+                                    href={categoryHref(cat)}
                                     onClick={() => setActiveDropdown(null)}
                                     className="group/item p-3 rounded-xl hover:bg-white/[0.15] active:bg-white/25 transition-all duration-200 block cursor-pointer"
                                   >

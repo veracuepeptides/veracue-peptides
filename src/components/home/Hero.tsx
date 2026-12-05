@@ -76,7 +76,7 @@ export function Hero() {
 
         {/* 2. Main Headline (H1) */}
         <h1 className="text-[22px]/[1.15] xs:text-2xl/[1.15] sm:text-3xl/[1.12] md:text-4xl/[1.1] lg:text-[44px]/[1.08] xl:text-[50px]/[1.08] font-bold tracking-[-0.03em] text-neutral-900 leading-[1.15] sm:leading-[1.12] md:leading-[1.1] lg:leading-[1.08] mb-1.5 sm:mb-2.5 font-heading text-balance max-w-4xl">
-          Peptides Built for the Bench, Not the Hype
+          Veracue Labs: Peptides Built for the Bench, Not the Hype
         </h1>
 
         {/* 3. Sub-headline / Supporting Description */}
@@ -174,7 +174,7 @@ export function Hero() {
               Batch<br className="sm:hidden" /> Testing Data
             </p>
             <p className="hidden xs:block sm:hidden text-[9px] text-white/85 leading-snug line-clamp-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
-              HPLC tested, COA per batch.
+              HPLC tested, COA available on request.
             </p>
             <p className="hidden sm:block text-white/90 text-xs sm:text-[13px] md:text-[14.5px] font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
               Every batch is HPLC tested and its Certificate of Analysis is available to review before you order.

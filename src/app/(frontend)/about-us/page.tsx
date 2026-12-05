@@ -11,7 +11,7 @@ import { OurServices } from '@/components/about/OurServices'
 import { ComplianceStatement } from '@/components/about/ComplianceStatement'
 import { SharedFaqSection } from '@/components/shared/SharedFaqSection'
 import { getOgImageUrl } from '@/lib/utils'
-import { safeJsonLd } from '@/lib/seo/jsonLd'
+import { safeJsonLd, buildCompactOrganizationNode } from '@/lib/seo/jsonLd'
 
 const ABOUT_FAQ_KEYS = [
   'trustworthySupplier',
@@ -44,7 +44,8 @@ export async function generateMetadata({
   const path = true ? `/${slug}` : `/${locale}/${slug}`
 
   return {
-    title,
+    // The title already carries the brand first, so skip the root "| Veracue Labs" suffix.
+    title: { absolute: title },
     description,
     alternates: {
       canonical: path,
@@ -96,6 +97,7 @@ export default async function AboutPage({
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
+      buildCompactOrganizationNode(baseUrl),
       {
         '@type': 'AboutPage',
         '@id': `${url}#webpage`,
@@ -105,6 +107,7 @@ export default async function AboutPage({
         inLanguage: locale,
         isPartOf: { '@id': `${baseUrl}/#website` },
         about: { '@id': `${baseUrl}/#organization` },
+        mainEntity: { '@id': `${baseUrl}/#organization` },
       },
       {
         '@type': 'BreadcrumbList',

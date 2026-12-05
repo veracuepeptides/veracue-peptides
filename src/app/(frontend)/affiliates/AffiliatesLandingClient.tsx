@@ -166,7 +166,7 @@ function FormLeftFlank() {
           PEPTIDE LATTICE // RUO-01
         </text>
         <text x="35" y="68" fill="currentColor" opacity="0.38" fontSize="7" fontFamily="monospace">
-          HPLC SEQ: COA PER BATCH
+          HPLC SEQ: COA ON REQUEST
         </text>
         <text x="85" y="565" fill="currentColor" opacity="0.45" fontSize="8" fontFamily="monospace" letterSpacing="0.16em">
           BATCH: LAB VERIFIED

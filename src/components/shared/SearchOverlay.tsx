@@ -22,7 +22,7 @@ import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
 import Image from 'next/image'
 import { getCategoryDisplayName } from '@/lib/categoryDisplay'
-import { categoryShopHref, productInCategory } from '@/lib/shop/categoryLinks'
+import { categoryHref, productInCategory } from '@/lib/shop/categoryLinks'
 import { useLenis } from 'lenis/react'
 
 export interface QuickCategory {
@@ -325,7 +325,7 @@ export function SearchOverlay({ isOpen, onClose, categories = [] }: SearchOverla
                       // category in the shop, like the list of categories further down.
                       if (!query.trim()) {
                         onClose()
-                        router.push(categoryShopHref(cat.name))
+                        router.push(categoryHref(cat))
                         return
                       }
                       setSelectedCategory(selectedCategory === cat.name ? 'all' : cat.name)
@@ -395,7 +395,7 @@ export function SearchOverlay({ isOpen, onClose, categories = [] }: SearchOverla
                           {categories.slice(0, 12).map((cat) => (
                             <Link
                               key={cat.id}
-                              href={categoryShopHref(cat.name)}
+                              href={categoryHref(cat)}
                               onClick={onClose}
                               className="group flex items-center justify-between p-3 rounded-xl bg-white/60 hover:bg-white border border-[#20221c]/10 hover:border-[#20221c]/25 hover:shadow-sm transition-all"
                             >
@@ -629,7 +629,7 @@ export function SearchOverlay({ isOpen, onClose, categories = [] }: SearchOverla
                         <span className="px-2.5 py-1 rounded-full bg-[#20221c] text-[#f0efeb] text-[10px] font-bold uppercase tracking-[0.15em]">
                           Analytical Standard
                         </span>
-                        <span className="text-[10px] font-sans text-[#20221c]/50 font-medium">COA Per Batch</span>
+                        <span className="text-[10px] font-sans text-[#20221c]/50 font-medium">COA On Request</span>
                       </div>
 
                       <div className="relative w-full h-48 rounded-2xl overflow-hidden border border-[#20221c]/10 shadow-sm">
@@ -652,7 +652,7 @@ export function SearchOverlay({ isOpen, onClose, categories = [] }: SearchOverla
                           Analytical Testing
                         </h4>
                         <p className="text-xs text-[#20221c]/70 leading-relaxed">
-                          All Veracue research compounds are HPLC-tested, with a COA per batch showing the purity result.
+                          All Veracue research compounds are HPLC-tested, with a COA available on request showing the purity result.
                         </p>
                       </div>
                     </div>

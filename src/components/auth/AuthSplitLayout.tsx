@@ -10,8 +10,8 @@ const LAB_SLIDES = [
   {
     id: 0,
     tag: "RP-HPLC & ESI-MS SPECIFICATION",
-    title: "HPLC purity reported on every lyophilized lot.",
-    description: "Each batch is analyzed by reverse-phase HPLC, and the result is published on its Certificate of Analysis.",
+    title: "HPLC purity tested on every lyophilized lot.",
+    description: "Each batch is analyzed by reverse-phase HPLC, and the result is documented on its Certificate of Analysis, available on request.",
     image: "/veracue-images/veracue-peptides-multi-vials-collection-flatlay.webp",
     stats: [
       { label: "Purity", value: "Per Batch COA" },
@@ -28,7 +28,7 @@ const LAB_SLIDES = [
     stats: [
       { label: "Testing", value: "HPLC + MS" },
       { label: "Verification", value: "Lot-Specific" },
-      { label: "Archive", value: "Public COAs" }
+      { label: "Documentation", value: "COA on Request" }
     ]
   },
   {

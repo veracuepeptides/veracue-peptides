@@ -31,7 +31,7 @@ import { usePricingConfig } from '@/lib/pricing/usePricingConfig'
 import { estimateDomesticShipping } from '@/lib/pricing/shipping'
 import { MAX_LINE_QUANTITY } from '@/lib/orders/checkoutLines'
 import { getCategoryDisplayName } from '@/lib/categoryDisplay'
-import { categoryShopHref } from '@/lib/shop/categoryLinks'
+import { categoryHref } from '@/lib/shop/categoryLinks'
 
 // `categories` are the visible categories from Payload, read by the cart page on the server.
 export function CartClient({ categories = [] }: { categories?: { id?: string | number; name: string; slug?: string }[] }) {
@@ -410,7 +410,7 @@ export function CartClient({ categories = [] }: { categories?: { id?: string | n
               {categories.slice(0, 3).map((cat) => (
                 <Link
                   key={cat.id ?? cat.name}
-                  href={categoryShopHref(cat.name)}
+                  href={categoryHref(cat)}
                   className="text-xs font-sans font-medium px-3.5 py-1.5 rounded-full bg-[#f0efeb] border border-[#eddcd2] text-neutral-800 hover:border-[#cb997e] hover:text-[#cb997e] hover:bg-white transition-all shadow-2xs"
                 >
                   {getCategoryDisplayName(cat.name)}

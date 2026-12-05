@@ -702,7 +702,7 @@ function ShopCatalog({ initialProducts, totalPages, categories }: ShopClientProp
                 HPLC Purity Per Batch
               </h3>
               <p className="text-neutral-500 text-xs leading-relaxed">
-                Each lot is run through HPLC and the result is published on its COA, not just claimed.
+                Each lot is run through HPLC and the result is documented on its COA, available on request, not just claimed.
               </p>
             </div>
 

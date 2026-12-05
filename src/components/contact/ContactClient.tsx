@@ -256,7 +256,7 @@ export function ContactClient() {
                     <div>
                       <span className="font-bold text-[#20221c] block">Orders &amp; Testing Records</span>
                       <span className="text-neutral-600 block">Shipped From the USA</span>
-                      <span className="text-neutral-400 text-[11px] block">HPLC Data Published Per Batch COA</span>
+                      <span className="text-neutral-400 text-[11px] block">HPLC Data on Each Batch COA, on Request</span>
                     </div>
                   </div>
 
@@ -318,7 +318,7 @@ export function ContactClient() {
                 <ul className="space-y-2.5 text-xs font-sans text-neutral-700">
                   <li className="flex items-center gap-2.5">
                     <CheckCircle2 size={15} className="text-[#cb997e] shrink-0" />
-                    <span>Purity Reported by Reverse-Phase HPLC on Every COA</span>
+                    <span>Purity Measured by Reverse-Phase HPLC, Reported on Each COA</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <CheckCircle2 size={15} className="text-[#cb997e] shrink-0" />

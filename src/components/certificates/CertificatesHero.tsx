@@ -91,7 +91,7 @@ export function CertificatesHero() {
         {/* 1. Eyebrow Tagline with Olive Green (#a5a58d) Accent */}
         <p className="font-serif tracking-[0.16em] sm:tracking-[0.24em] text-[9.5px] sm:text-[11.5px] md:text-[12px] uppercase text-[#6b705c] font-semibold mb-1.5 sm:mb-2 flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#a5a58d] inline-block" />
-          <span>Analytical HPLC Testing &bull; Mass Spectrometry &bull; COA Per Batch</span>
+          <span>Analytical HPLC Testing &bull; Mass Spectrometry &bull; COA On Request</span>
           <span className="w-1.5 h-1.5 rounded-full bg-[#a5a58d] inline-block" />
         </p>
 
@@ -197,7 +197,7 @@ export function CertificatesHero() {
           <div className="absolute top-3.5 sm:top-7 md:top-9 left-3.5 sm:left-7 md:left-9 z-20 text-white text-left">
             <div className="inline-flex items-center gap-1 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#a5a58d] text-white text-[9px] xs:text-[10px] sm:text-xs font-bold uppercase tracking-wider font-heading mb-1.5 sm:mb-2 shadow-sm border border-white/20 whitespace-nowrap">
               <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-              <span>COA Per Batch</span>
+              <span>COA On Request</span>
             </div>
             <div className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-black tracking-[-0.03em] text-white leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] font-heading">
               Per Batch

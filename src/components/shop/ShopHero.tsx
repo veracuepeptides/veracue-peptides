@@ -170,17 +170,17 @@ export function ShopHero() {
               Per Batch
             </div>
             <p className="text-white/95 text-[10.5px] xs:text-xs sm:text-[13.5px] md:text-[15px] font-medium leading-snug mt-1 sm:mt-2.5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] max-w-[150px] sm:max-w-[240px]">
-              HPLC Purity on<br />Every COA
+              HPLC Purity<br />Tested
             </p>
           </div>
 
           {/* Bottom-Right Overlay (Third-Party Testing & Features) */}
           <div className="absolute bottom-12 xs:bottom-14 sm:bottom-12 md:bottom-14 right-3 sm:right-7 md:right-10 z-20 text-white text-right sm:text-left max-w-[135px] xs:max-w-[170px] sm:max-w-[300px] md:max-w-[360px]">
             <p className="text-xs xs:text-sm sm:text-xl md:text-2xl lg:text-[26px] font-extrabold tracking-tight text-white leading-tight mb-0.5 sm:mb-2 drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] font-heading">
-              Open the COA<br className="sm:hidden" /> Before You Buy
+              Request the COA<br className="sm:hidden" /> Before You Buy
             </p>
             <p className="hidden xs:block sm:hidden text-[9px] text-white/85 leading-snug line-clamp-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
-              Linked from every product page, before checkout.
+              Ask for it from any product page, before checkout.
             </p>
             <p className="hidden sm:block text-white/90 text-xs sm:text-[13px] md:text-[14.5px] font-normal leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
               Each listing links its own lab report, so you can check the numbers before you ever add it to cart.
@@ -252,13 +252,13 @@ export function ShopHero() {
                   <div className="flex items-center gap-1 sm:gap-2.5 text-[10.5px] xs:text-[11.5px] sm:text-[14px] md:text-[15.5px] tracking-[-0.015em] tabular-nums whitespace-nowrap">
                     <span className="text-neutral-950 font-bold text-[9px] xs:text-[10px] sm:text-base leading-none">✦</span>
                     <span className="font-extrabold text-neutral-950">Batch COA</span>
-                    <span className="font-medium text-neutral-600 -ml-0.5 sm:-ml-1">Included</span>
+                    <span className="font-medium text-neutral-600 -ml-0.5 sm:-ml-1">On Request</span>
                   </div>
 
                   <div className="flex items-center gap-1 sm:gap-2.5 text-[10.5px] xs:text-[11.5px] sm:text-[14px] md:text-[15.5px] tracking-[-0.015em] tabular-nums whitespace-nowrap">
                     <span className="w-1.5 h-1.5 sm:w-3 sm:h-3 rounded-full bg-gradient-to-r from-neutral-950 to-transparent border border-neutral-950 inline-block shrink-0" />
                     <span className="font-extrabold text-neutral-950">USA</span>
-                    <span className="font-medium text-neutral-600 -ml-0.5 sm:-ml-1">Formulated</span>
+                    <span className="font-medium text-neutral-600 -ml-0.5 sm:-ml-1">Fulfilled</span>
                   </div>
                 </div>
 
@@ -291,13 +291,13 @@ export function ShopHero() {
                   <div className="flex items-center gap-1 sm:gap-2.5 text-[10.5px] xs:text-[11.5px] sm:text-[14px] md:text-[15.5px] tracking-[-0.015em] tabular-nums whitespace-nowrap">
                     <span className="text-neutral-950 font-bold text-[9px] xs:text-[10px] sm:text-base leading-none">✦</span>
                     <span className="font-extrabold text-neutral-950">Batch COA</span>
-                    <span className="font-medium text-neutral-600 -ml-0.5 sm:-ml-1">Included</span>
+                    <span className="font-medium text-neutral-600 -ml-0.5 sm:-ml-1">On Request</span>
                   </div>
 
                   <div className="flex items-center gap-1 sm:gap-2.5 text-[10.5px] xs:text-[11.5px] sm:text-[14px] md:text-[15.5px] tracking-[-0.015em] tabular-nums whitespace-nowrap">
                     <span className="w-1.5 h-1.5 sm:w-3 sm:h-3 rounded-full bg-gradient-to-r from-neutral-950 to-transparent border border-neutral-950 inline-block shrink-0" />
                     <span className="font-extrabold text-neutral-950">USA</span>
-                    <span className="font-medium text-neutral-600 -ml-0.5 sm:-ml-1">Formulated</span>
+                    <span className="font-medium text-neutral-600 -ml-0.5 sm:-ml-1">Fulfilled</span>
                   </div>
                 </div>
               </div>

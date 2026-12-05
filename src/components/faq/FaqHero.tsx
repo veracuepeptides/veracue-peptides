@@ -231,7 +231,7 @@ export function FaqHero() {
                   <div className="flex items-center gap-1 sm:gap-2.5 text-[10.5px] xs:text-[11.5px] sm:text-[14px] md:text-[15.5px] tracking-[-0.015em] tabular-nums whitespace-nowrap">
                     <span className="text-neutral-950 font-bold text-[9px] xs:text-[10px] sm:text-base leading-none">✦</span>
                     <span className="font-extrabold text-neutral-950">Batch</span>
-                    <span className="font-medium text-neutral-600 -ml-0.5 sm:-ml-1">COA Included</span>
+                    <span className="font-medium text-neutral-600 -ml-0.5 sm:-ml-1">COA On Request</span>
                   </div>
 
                   <div className="flex items-center gap-1 sm:gap-2.5 text-[10.5px] xs:text-[11.5px] sm:text-[14px] md:text-[15.5px] tracking-[-0.015em] tabular-nums whitespace-nowrap">
@@ -270,7 +270,7 @@ export function FaqHero() {
                   <div className="flex items-center gap-1 sm:gap-2.5 text-[10.5px] xs:text-[11.5px] sm:text-[14px] md:text-[15.5px] tracking-[-0.015em] tabular-nums whitespace-nowrap">
                     <span className="text-neutral-950 font-bold text-[9px] xs:text-[10px] sm:text-base leading-none">✦</span>
                     <span className="font-extrabold text-neutral-950">Batch</span>
-                    <span className="font-medium text-neutral-600 -ml-0.5 sm:-ml-1">COA Included</span>
+                    <span className="font-medium text-neutral-600 -ml-0.5 sm:-ml-1">COA On Request</span>
                   </div>
 
                   <div className="flex items-center gap-1 sm:gap-2.5 text-[10.5px] xs:text-[11.5px] sm:text-[14px] md:text-[15.5px] tracking-[-0.015em] tabular-nums whitespace-nowrap">

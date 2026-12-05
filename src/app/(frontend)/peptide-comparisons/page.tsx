@@ -74,9 +74,9 @@ const COMPARISONS = [
     id: 'aod-9604-vs-hgh-frag',
     title: 'AOD-9604 vs. hGH Fragment 176-191',
     summary:
-      'hGH Fragment 176-191 corresponds to the unmodified C-terminal residues 176–191 of human growth hormone, while AOD-9604 adds an N-terminal tyrosine residue (Tyr-hGH 176-191).',
+      'hGH Fragment 176-191 corresponds to the unmodified C-terminal residues 176–191 of human growth hormone, while AOD-9604 is Tyr-hGH(177-191): residues 177-191 with an N-terminal tyrosine added.',
     rows: [
-      ['Sequence', 'hGH(176-191) — 16 amino acids', 'Tyr-hGH(177-191) — modified C-terminal analog'],
+      ['Sequence', 'hGH(176-191): 16 amino acids', 'Tyr-hGH(177-191): modified C-terminal analog'],
       ['Molecular Weight', '~1,817.1 Da', '~1,815.1 Da'],
       ['CAS Number', '221231-10-3 (AOD-9604)', '66004-57-7 (hGH 176-191)'],
     ],

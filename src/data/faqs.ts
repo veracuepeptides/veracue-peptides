@@ -251,7 +251,7 @@ export const faqData: FaqCategoryType[] = [
       },
       {
         "question": "Is a specific purity guaranteed?",
-        "answer": "<p><span style=\"font-weight: 400;\">Purity gets confirmed batch by batch and published on that batch's COA, rather than promised as one blanket number across every lot.</span></p>"
+        "answer": "<p><span style=\"font-weight: 400;\">Purity gets confirmed batch by batch and documented on that batch's COA, available on request, rather than promised as one blanket number across every lot.</span></p>"
       },
       {
         "question": "Are medical or anti-aging claims made for Epitalon?",

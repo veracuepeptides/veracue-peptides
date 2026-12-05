@@ -190,7 +190,7 @@
     "shopCatalogue": "Shop Catalogue",
     "shopCatalogueSubtext": "View all research peptides",
     "disclaimerLabel": "Disclaimer",
-    "disclaimerText": "The content on this website has not been evaluated or approved by the U.S. Food and Drug Administration (FDA). Products sold by Veracue are offered for research and laboratory purposes only and are not intended to diagnose, treat, cure, or prevent any disease. Veracue is not a compounding pharmacy and does not operate as a chemical compounding facility as defined under Section 503A of the Federal Food, Drug, and Cosmetic Act. Products are not for human or veterinary use, and are not intended for ingestion, injection, or any form of administration. Purity levels may vary by product and lot; certain items may test below 99% purity.",
+    "disclaimerText": "The content on this website has not been evaluated or approved by the U.S. Food and Drug Administration (FDA). Products sold by Veracue Labs are offered for research and laboratory purposes only and are not intended to diagnose, treat, cure, or prevent any disease. Veracue Labs is not a compounding pharmacy and does not operate as a chemical compounding facility as defined under Section 503A of the Federal Food, Drug, and Cosmetic Act. Products are not for human or veterinary use, and are not intended for ingestion, injection, or any form of administration. Purity levels may vary by product and lot; certain items may test below 99% purity.",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "refundPolicy": "Refund Policy",
@@ -1945,7 +1945,7 @@
   },
   "content": {
     "aboutPage": {
-      "metaTitle": "About Us: Research Peptide Supplier",
+      "metaTitle": "About Veracue Labs: Research Peptide Supplier",
       "metaDescription": "Veracue Labs supplies synthetic research peptides for laboratory use, with analytical documentation available on request. See how we test, document, and ship.",
       "faqTitle": "Questions",
       "faqDescription": "Common questions about research peptides, ordering, and lab standards",
@@ -2253,7 +2253,7 @@
         },
         "q4": {
           "question": "Should a lyophilized peptide vial be shaken or swirled after adding solvent?",
-          "answer": "Always swirl or roll gently—never shake vigorously. Vigorous agitation introduces mechanical shear and foaming that can denature or aggregate delicate peptide chains. Gently roll the vial between gloved palms or swirl slowly until the lyophilized cake dissolves completely."
+          "answer": "Always swirl or roll gently. Never shake vigorously. Vigorous agitation introduces mechanical shear and foaming that can denature or aggregate delicate peptide chains. Gently roll the vial between gloved palms or swirl slowly until the lyophilized cake dissolves completely."
         },
         "q5": {
           "question": "How long does a reconstituted peptide solution remain stable in cold storage?",
@@ -2261,15 +2261,15 @@
         },
         "q6": {
           "question": "What concentration does 2 mL vs 5 mL of solvent produce in a 10 mg vial?",
-          "answer": "Adding 2 mL of solvent to a 10 mg vial produces a 5.0 mg/mL (5,000 mcg/mL) stock solution, where 250 mcg equals 0.05 mL (50 µL). Adding 5 mL produces a 2.0 mg/mL (2,000 mcg/mL) solution, where 250 mcg equals 0.125 mL (125 µL)—a larger, easier-to-pipette aliquot volume."
+          "answer": "Adding 2 mL of solvent to a 10 mg vial produces a 5.0 mg/mL (5,000 mcg/mL) stock solution, where 250 mcg equals 0.05 mL (50 µL). Adding 5 mL produces a 2.0 mg/mL (2,000 mcg/mL) solution, where 250 mcg equals 0.125 mL (125 µL), a larger, easier-to-pipette aliquot volume."
         },
         "q7": {
           "question": "What is peptide reconstitution in a laboratory setting?",
-          "answer": "Peptide reconstitution is the process of dissolving a freeze-dried (lyophilized) peptide cake into an appropriate sterile solvent—such as bacteriostatic water, sterile water, or a dilute acetic acid buffer—to prepare a known stock concentration for in-vitro assays."
+          "answer": "Peptide reconstitution is the process of dissolving a freeze-dried (lyophilized) peptide cake into an appropriate sterile solvent, such as bacteriostatic water, sterile water, or a dilute acetic acid buffer, to prepare a known stock concentration for in-vitro assays."
         },
         "q8": {
           "question": "How do I convert micrograms (mcg) to milligrams (mg) for dilution math?",
-          "answer": "Divide micrograms (mcg) by 1,000 to get milligrams (mg)—for example, 500 mcg = 0.5 mg. Multiply milligrams by 1,000 to get micrograms, so a 5 mg vial equals 5,000 mcg. Consistent mass units are essential before applying C1V1 = C2V2 dilution equations."
+          "answer": "Divide micrograms (mcg) by 1,000 to get milligrams (mg). For example, 500 mcg = 0.5 mg. Multiply milligrams by 1,000 to get micrograms, so a 5 mg vial equals 5,000 mcg. Consistent mass units are essential before applying C1V1 = C2V2 dilution equations."
         },
         "q9": {
           "question": "When is sterile water used instead of bacteriostatic water as a peptide solvent?",

@@ -22,6 +22,7 @@ export async function generateMetadata() {
   const t = await getTranslations('common')
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'https://veracuelabs.com'),
+    applicationName: 'Veracue Labs',
     title: {
       default: 'Veracue Labs | High-Purity Research Peptides',
       template: '%s | Veracue Labs',

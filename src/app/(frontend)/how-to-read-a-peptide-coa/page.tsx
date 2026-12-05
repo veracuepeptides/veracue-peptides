@@ -37,12 +37,12 @@ const FAQS = [
   {
     question: 'HPLC purity vs mass-spec identity: what is the difference?',
     answer:
-      'RP-HPLC measures relative chemical purity—the area of the target peptide peak compared to all UV-absorbing impurities in the sample. Mass spectrometry (MS) confirms molecular identity by measuring the exact mass-to-charge ratio (m/z) against the theoretical molecular weight of the sequence.',
+      'RP-HPLC measures relative chemical purity: the area of the target peptide peak compared to all UV-absorbing impurities in the sample. Mass spectrometry (MS) confirms molecular identity by measuring the exact mass-to-charge ratio (m/z) against the theoretical molecular weight of the sequence.',
   },
   {
     question: 'What is net peptide content and why can purity read 99% while the vial holds less peptide?',
     answer:
-      'HPLC purity measures how much of the peptide-like UV signal is the target sequence, excluding water and counter-ions (such as trifluoroacetate or acetate salts). Net peptide content—determined by elemental nitrogen analysis or amino acid analysis—typically ranges from 70% to 85% of gross lyophilized powder weight because of bound moisture and counter-ions.',
+      'HPLC purity measures how much of the peptide-like UV signal is the target sequence, excluding water and counter-ions (such as trifluoroacetate or acetate salts). Net peptide content, determined by elemental nitrogen analysis or amino acid analysis, typically ranges from 70% to 85% of gross lyophilized powder weight because of bound moisture and counter-ions.',
   },
 ]
 

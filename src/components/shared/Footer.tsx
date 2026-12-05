@@ -334,11 +334,11 @@ const FooterContent = () => {
                 <Link
                   href="/"
                   className="inline-block hover:opacity-85 transition-opacity"
-                  aria-label="Veracue Home"
+                  aria-label="Veracue Labs Home"
                 >
                   <Image
                     src="/veracue-images/logo-header.webp"
-                    alt="Veracue"
+                    alt="Veracue Labs"
                     width={600}
                     height={180}
                     className="w-full max-w-[260px] xs:max-w-[320px] sm:max-w-[380px] md:max-w-[440px] lg:max-w-[480px] xl:max-w-[520px] h-auto object-contain object-left select-none"

@@ -129,7 +129,7 @@ export function WhyChooseUsGrid() {
             </p>
 
             <HeroButton href="/certificates">
-              View Public COAs
+              Request a COA
             </HeroButton>
           </div>
         </div>

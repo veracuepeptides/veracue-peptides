@@ -14,6 +14,15 @@ export function categoryShopHref(categoryName: string): string {
   return `/shop?category=${encodeURIComponent(categoryName)}#${CATALOG_ANCHOR}`
 }
 
+/**
+ * Preferred link to a category: the indexable landing page at /shop/<slug> when the category has a slug,
+ * otherwise the filtered shop URL. Landing pages have their own canonical URL and content, so the filtered
+ * query URL (canonical /shop) is only a fallback.
+ */
+export function categoryHref(category: { name: string; slug?: string | null }): string {
+  return category.slug ? `/shop/${category.slug}` : categoryShopHref(category.name)
+}
+
 export type CategoryIconKey =
   | 'metabolic'
   | 'healing'

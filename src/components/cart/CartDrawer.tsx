@@ -22,7 +22,7 @@ import { usePricingConfig } from '@/lib/pricing/usePricingConfig'
 import { estimateDomesticShipping, getFreeShippingThreshold } from '@/lib/pricing/shipping'
 import { useFocusTrap } from '@/lib/useFocusTrap'
 import { getCategoryDisplayName } from '@/lib/categoryDisplay'
-import { categoryShopHref } from '@/lib/shop/categoryLinks'
+import { categoryHref } from '@/lib/shop/categoryLinks'
 
 // `categories` are the visible categories from Payload (the header passes the same list it shows).
 export function CartDrawer({ categories = [] }: { categories?: { id?: string | number; name: string; slug?: string }[] }) {
@@ -173,7 +173,7 @@ export function CartDrawer({ categories = [] }: { categories?: { id?: string | n
                     {categories.slice(0, 3).map((cat) => (
                       <Link
                         key={cat.id ?? cat.name}
-                        href={categoryShopHref(cat.name)}
+                        href={categoryHref(cat)}
                         onClick={closeCart}
                         className="text-[11.5px] font-sans font-medium px-3 py-1 rounded-full bg-white border border-[#eddcd2] text-neutral-800 hover:border-[#cb997e] hover:text-[#cb997e] transition-colors shadow-2xs"
                       >

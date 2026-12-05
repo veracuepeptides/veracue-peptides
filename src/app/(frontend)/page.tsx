@@ -31,8 +31,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = 'en'
   const t = await getTranslations('home')
-  // The root layout's title template does not apply to the page in the same segment, so add the brand here.
-  const title = `${t('metaTitle')} | Veracue Labs`
+  // Brand-first title avoids duplicating the root template ("| Veracue Labs") while owning
+  // exact branded searches ("Veracue Lab" / "Veracue Labs") on characters 1-12.
+  const title = `Veracue Labs | ${t('metaTitle')}`
   const description = t('metaDescription')
   const path = true ? '/' : `/${locale}`
 
@@ -40,18 +41,8 @@ export async function generateMetadata({
   const homeOgImage = `${serverUrl}/veracue-images/veracue-home-og.png`
 
   return {
-    title,
+    title: { absolute: title },
     description,
-    keywords: [
-      'buy peptides',
-      'research peptides',
-      'peptides USA',
-      'HPLC verified purity peptides',
-      'peptide certificate of analysis',
-      'RUO peptides',
-      'mass spectrometry tested peptides',
-      'buy research peptides online',
-    ],
     alternates: {
       canonical: path,
 
@@ -190,9 +181,16 @@ export default async function Homepage() {
                 '@type': 'Organization',
                 '@id': `${serverUrl}/#organization`,
                 name: 'Veracue Labs',
+                alternateName: ['Veracue', 'Veracue Lab', 'Veracue Labs LLC'],
                 legalName: 'Veracue Labs LLC',
                 url: serverUrl,
+                foundingDate: '2026-10',
                 description: 'Supplier of research-use-only synthetic peptides for laboratory research.',
+                knowsAbout: [
+                  'Synthetic research peptides',
+                  'Reverse-phase HPLC purity testing',
+                  'Mass spectrometry identity verification',
+                ],
                 email: 'orders@veracuelabs.com',
                 logo: {
                   '@type': 'ImageObject',
@@ -212,6 +210,8 @@ export default async function Homepage() {
                 '@id': `${serverUrl}/#website`,
                 url: serverUrl,
                 name: 'Veracue Labs',
+                // Spellings people actually type; Google reads WebSite name and alternateName for the site name shown in results.
+                alternateName: ['Veracue Lab', 'Veracue', 'VeracueLabs'],
                 inLanguage: 'en',
                 publisher: { '@id': `${serverUrl}/#organization` },
               },

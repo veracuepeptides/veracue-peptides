@@ -235,13 +235,14 @@ export default async function BlogPostPage({
       : isoDate
 
   // Filter out human-use / dosing terms from schema keywords to keep RUO compliance intact.
+  const HUMAN_USE_TERM = /\b(dosage|doses?|side effects?|weight loss|benefits?|women|men|results|reviews)\b/i
   const ruoSafeKeywords = Array.isArray(post.keywords)
-    ? post.keywords.filter((k: any) => !/\b(dosage|dose|side effects?|weight loss|benefits?)\b/i.test(String(k)))
+    ? post.keywords.filter((k: any) => !HUMAN_USE_TERM.test(String(k)))
     : typeof post.keywords === 'string'
       ? post.keywords
           .split(',')
           .map((k: string) => k.trim())
-          .filter((k: string) => k && !/\b(dosage|dose|side effects?|weight loss|benefits?)\b/i.test(k))
+          .filter((k: string) => k && !HUMAN_USE_TERM.test(k))
           .join(', ') || undefined
       : undefined
 
